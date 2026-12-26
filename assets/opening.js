@@ -20,29 +20,30 @@
   let manuallySelected = false;
   let hasKeyboardFocus = false;
   let galleryVisible = false;
-  let researchVisible = false;
   let elapsed = 0;
   let startedAt = null;
   let switchTimer;
   let gesture;
   let proximity;
   let requested = false;
-  let drawingFailed = false;
   let researchStylesReady = false;
 
-  /** Give each reel its own animation clock and canvas, shared only with its two stories. */
+  /** Keep the two research stories on one clock, independent of the opening gallery. */
   function createReelPlayer(reel) {
     const forming = reel.querySelector('.forming-story');
-    const supported = Boolean(forming.getAnimations && CSS.supports('font-size','1cqw'));
     let timer;
     let drawSheet;
-    let selectedPreviously = false;
 
     /** Synchronize the physical illustration with its chapter. The animation
      * clock freezes when paused, preserving the position on tab or scroll changes.
      * Between motion segments the next wake-up is scheduled directly.
      */
     function updateFigure() {
+      // In the quiet sequence the grippers hold still while the citations crossfade.
+      if (reducedMotion.matches || !forming.getAnimations) {
+        drawSheet(1);
+        return;
+      }
       const chapter = forming.getAnimations()[0];
       if (!chapter) return;
       if (chapter.currentTime === null) {
@@ -69,25 +70,35 @@
       timer = window.setTimeout(updateFigure, Math.max(25, wait));
     }
 
-    /** Keep the outgoing layout frozen through its fade, then rewind only on re-entry. */
-    return function setPlayback(selected, playing) {
+    /** Start on entry and pause offscreen. Let the CSS timeline drive both papers
+     * even if another demo script fails or the canvas is unavailable. */
+    return function setPlayback(playing) {
       window.clearTimeout(timer);
-      if (drawSheet === undefined && window.createFormingFigure && supported && selected && playing) {
+      reel.classList.toggle('reel-ready', researchStylesReady);
+      reel.classList.toggle('reel-running', researchStylesReady && playing);
+      if (!playing || !researchStylesReady) return;
+      if (drawSheet === undefined && window.createFormingFigure) {
         drawSheet = window.createFormingFigure(forming.querySelector('canvas'));
+        if (!drawSheet) reel.classList.add('no-material');
       }
-      // The first illustration is SVG and can start while the sheet renderer loads.
-      const enabled = supported && researchStylesReady && !reducedMotion.matches && !drawingFailed && drawSheet !== null;
-      reel.classList.toggle('reel-ready', enabled);
-      if (enabled && selected && !selectedPreviously) {
-        for (const animation of reel.getAnimations({subtree:true})) animation.currentTime = 0;
-      }
-      selectedPreviously = selected;
-      reel.classList.toggle('reel-running', enabled && selected && playing);
-      if (enabled && selected && playing && drawSheet) updateFigure();
+      if (drawSheet) updateFigure();
     };
   }
 
   const playResearch = createReelPlayer(research);
+
+  /** Retry one transient stylesheet failure. Static citations remain available while offline. */
+  function loadResearchStyles(retry = false) {
+    const motion = document.createElement('link');
+    motion.rel = 'stylesheet';
+    motion.href = new URL('research-motion.css' + (retry ? '?retry=1' : ''), rendererUrl).href;
+    motion.onload = () => {
+      researchStylesReady = true;
+      syncVisibility();
+    };
+    if (!retry) motion.onerror = () => setTimeout(() => loadResearchStyles(true), 500);
+    document.head.append(motion);
+  }
 
   /** Load the common drawing library only on demand. The opening has its own lightweight drawing. */
   function prepareDrawings() {
@@ -95,15 +106,7 @@
     requested = true;
     proximity?.disconnect();
     examples.removeEventListener('focusin', prepareDrawings);
-    // Until the animation stylesheet arrives, both real citations remain readable.
-    const motion = document.createElement('link');
-    motion.rel = 'stylesheet';
-    motion.href = new URL('research-motion.css', rendererUrl).href;
-    motion.addEventListener('load', () => {
-      researchStylesReady = true;
-      syncVisibility();
-    });
-    document.head.append(motion);
+    loadResearchStyles();
     // Fetch in parallel, then initialise the shared search before the renderers use it.
     for (const asset of ['search.js', 'trials.js', 'carbon.js']) {
       const script = document.createElement('script');
@@ -111,8 +114,7 @@
       script.src = new URL(asset, rendererUrl).href;
       if (asset === 'carbon.js') script.addEventListener('load', syncVisibility);
       script.addEventListener('error', () => {
-        drawingFailed = true;
-        syncVisibility();
+        if (asset === 'carbon.js') research.classList.add('no-material');
         examples.querySelector('[data-role="result"]').textContent = 'Drawing unavailable. Read the paper below.';
       });
       document.head.append(script);
@@ -129,6 +131,10 @@
   /** Coordinate the timeline and the research illustration with their own visibility. */
   function syncVisibility() {
     stopCountdown();
+    // A mobile jump can finish loading the reel before the observer reports its new position.
+    // Read the current bounds before writing any classes so a stale callback cannot pause it.
+    const bounds = research.getBoundingClientRect();
+    const researchVisible = bounds.top < window.innerHeight && bounds.bottom > 0;
     const inView = galleryVisible && !document.hidden;
     const automatic = !manuallySelected && !reducedMotion.matches;
     const rotating = inView && automatic && !hasKeyboardFocus && !gesture;
@@ -137,7 +143,7 @@
     gallery.classList.toggle('auto', automatic);
     gallery.classList.toggle('rotating', rotating);
 
-    playResearch(true, researchVisible && !document.hidden);
+    playResearch(researchVisible && !document.hidden);
     if (!rotating) return;
     startedAt = performance.now();
     switchTimer = setTimeout(() => selectCard((activeIndex + 1) % cards.length, 'timer'),
@@ -218,12 +224,17 @@
 
   controls.hidden = false;
   document.addEventListener('visibilitychange', syncVisibility);
+  window.addEventListener('scrollend', syncVisibility, {passive:true});
+  window.addEventListener('pageshow', syncVisibility);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#research') prepareDrawings();
+    syncVisibility();
+  });
   reducedMotion.addEventListener('change', syncVisibility);
   if ('IntersectionObserver' in window) {
     const visibility = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.target === gallery) galleryVisible = entry.intersectionRatio >= .5;
-        if (entry.target === research) researchVisible = entry.isIntersecting;
       }
       syncVisibility();
     }, {threshold:[0,.5]});
@@ -237,7 +248,6 @@
     examples.addEventListener('focusin', prepareDrawings);
   } else {
     galleryVisible = true;
-    researchVisible = true;
     prepareDrawings();
   }
   if (['#examples','#carbon-fiber','#optical-glass','#bioethanol','#research'].includes(location.hash)) prepareDrawings();

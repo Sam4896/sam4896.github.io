@@ -1,7 +1,7 @@
 /* One timeline at every size. The question becomes a paper on the left,
    while the search or gripper illustration keeps its own space on the right. */
 #research .reel-ready .reel-stage {
-  width:100%; height:clamp(206px,36svh,365px);
+  width:100%; height:clamp(206px,36vh,365px); height:clamp(206px,36svh,365px);
   display:block; position:relative; container-type:size;
 }
 .reel-ready .reel-stage::before {
@@ -81,7 +81,7 @@
 }
 
 @media (max-width:810px) {
-  #research .reel-ready .reel-stage { height:clamp(160px,26svh,240px) }
+  #research .reel-ready .reel-stage { height:clamp(160px,26vh,240px); height:clamp(160px,26svh,240px) }
   .reel-ready .story-question { inset-inline:3% 53%; font-size:clamp(1.08rem,5.4cqw,1.8rem) }
   .reel-ready .story-figure { inset:2% 0 2% 52% }
   .reel-ready .paper-sheet { inset:4% 48% 4% 1.5%; padding:2cqw }
@@ -123,4 +123,42 @@
   #research .reel-ready .paper-title { margin-top:2px; font-size:.74rem }
   #research .reel-ready .paper-imprint b { font-size:.8rem }
   #research .reel-ready .paper-authors,#research .paper-finding { display:none }
+}
+
+/* The site-wide reduced-motion rule stops all movement. Only these three layers
+   need a clock for a stationary crossfade. No panning, scaling or moving markers. */
+@media (prefers-reduced-motion:reduce) {
+  .reel-ready .paper-story { --fade:chapter }
+  .reel-ready .story-question { --fade:quiet-question }
+  .reel-ready .paper-sheet { --fade:quiet-paper }
+  .reel-ready :is(.paper-story,.story-question,.paper-sheet) {
+    animation:var(--fade) var(--reel-duration) ease-in-out var(--offset) infinite both paused !important;
+  }
+  .reel-running :is(.paper-story,.story-question,.paper-sheet) { animation-play-state:running !important }
+  @keyframes quiet-question {
+    0%,16%,100% { opacity:1 }
+    21%,94% { opacity:0 }
+  }
+  @keyframes quiet-paper {
+    0%,17%,50%,100% { opacity:0 }
+    22%,45% { opacity:1 }
+  }
+}
+
+/* A missing canvas must not remove the other paper or leave an empty second panel. */
+.no-material .forming-figure { display:none }
+.no-material .forming-story .story-figure::after {
+  content:""; width:75%; aspect-ratio:1.55; border-radius:12%;
+  background:repeating-linear-gradient(45deg,#263634 0 3px,#43504b 3px 6px);
+  box-shadow:inset 0 0 22px #0006;
+}
+
+/* Older phone browsers can play the same timeline before they support container units. */
+@supports not (font-size:1cqw) {
+  #research .reel-ready .reel-stage { height:clamp(170px,28vh,285px) }
+  .reel-ready .story-question { font:600 clamp(1rem,4vw,2rem)/1.15 var(--display) }
+  .reel-ready .paper-sheet { padding:8px }
+  #research .reel-ready .paper-title { font-size:clamp(.76rem,2.4vw,1.1rem); margin-top:6px }
+  #research .paper-imprint b { font-size:.86rem }
+  #research .paper-imprint span,.reel-ready .paper-authors,.reel-ready .paper-finding { display:none }
 }
