@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf6">
+  <title>Stabilising a three-stage process · Saksham Kiroriwal</title>
+  <meta name="description" content="Developed a causal model for optimization of a multi-stage bioethanol process simulation. Achieved 2x faster optimization than previous methods.">
+  <meta property="og:title" content="Stabilising a three-stage process · Saksham Kiroriwal">
+  <meta property="og:description" content="Developed a causal model for optimization of a multi-stage bioethanol process simulation. Achieved 2x faster optimization than previous methods.">
+  <meta property="og:type" content="website">
+  <meta name="author" content="Saksham Kiroriwal">
+  <meta property="og:site_name" content="saksham.kiroriwal">
+  <link rel="canonical" href="https://sam4896.github.io/experiments/bioethanol.html">
+  <meta property="og:url" content="https://sam4896.github.io/experiments/bioethanol.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","description":"Developed a causal model for optimization of a multi-stage bioethanol process simulation. Achieved 2x faster optimization than previous methods.","url":"https://sam4896.github.io/experiments/bioethanol.html","@type":"WebPage","name":"Stabilising a three-stage process"}</script>
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>
+    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    .lab .workbench { display:block }
+  </style></noscript>
+  <script defer src="../assets/search.js"></script>
+  <script defer src="../assets/trials.js"></script>
+  <script defer src="../assets/bioethanol.js"></script>
+  <script defer src="../assets/bootstrap.js" data-site="https://sam4896.github.io/" data-page="experiments_bioethanol"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="person">
+    <a class="identity" href="../index.html">
+      <img src="../assets/mark.svg" alt="" width="42" height="42">
+      <span><strong>Saksham Kiroriwal</strong><small>ML Research Scientist</small></span>
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="../index.html#work" data-action="view_experience">Experience</a>
+      <a href="../index.html#projects" data-action="view_projects">Projects</a>
+      <a href="../index.html#research" data-action="view_research">Research</a>
+      <a href="../index.html#updates" data-action="view_updates">Updates</a>
+    </nav>
+    <div class="actions">
+      <a class="outline" href="#contact" data-action="view_contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="lab wrap" id="bioethanol"  >
+    <div class="case-heading">
+      <p class="case-title"><span>Industry use case:</span> Bioethanol production simulation</p>
+
+    </div>
+    <div class="workbench">
+      <div class="question">
+        <h1>Can you <em>stabilize the process?</em></h1>
+        <p class="case-goal"><strong>Goal</strong> Start with Stage 1 and bring all three signals into the green band.</p>
+      </div>
+      <figure class="scene">
+        <div class="drawing"><canvas id="vessels" width="1040" height="688" role="img" aria-label="Three linked signals. At the start, Stage 1 is low, Stage 2 is high and Stage 3 is low."></canvas></div>
+        <figcaption>
+          <span class="key"><span data-role="result" id="result" aria-live="polite">0 of 3 stable</span></span>
+          <span class="caption">Illustrative signals</span>
+        </figcaption>
+      </figure>
+      <div class="controls">
+        <label class="slider" for="stage-1"><span>Stage 1</span>
+    <input type="range" id="stage-1" min="0" max="100" value="29">
+  </label><label class="slider" for="stage-2"><span>Stage 2</span>
+    <input type="range" id="stage-2" min="0" max="100" value="78">
+  </label><label class="slider" for="stage-3"><span>Stage 3</span>
+    <input type="range" id="stage-3" min="0" max="100" value="40">
+  </label>
+        <div class="choices">
+
+          <button type="button" class="primary" data-role="suggest" id="suggest">Show me</button>
+        <button type="button" data-role="reset" id="reset"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>Reset</button></div>
+
+      </div>
+    </div>
+    <div class="evidence">
+      <p class="case-impact"><strong>Impact</strong> Developed a causal model for optimization of a multi-stage bioethanol process simulation. Achieved 2x faster optimization than previous methods.</p>
+      <a class="case-link" href="https://doi.org/10.1016/j.procir.2026.03.201" data-action="view_paper" data-paper="bioethanol" aria-label="Read the Bioethanol paper">Read the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    </div>
+  </section>
+
+  </main>
+  <footer id="contact"><div class="wrap">
+    <div><h2>Get in touch</h2></div>
+    <div class="contact-list">
+      <a class="evidence-link" href="mailto:kiroriwal.saksham@gmail.com" data-action="contact_email">kiroriwal.saksham@gmail.com</a>
+      <a href="https://linkedin.com/in/saksham4k" data-action="view_linkedin">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=BEE4Qc0AAAAJ" data-action="view_scholar">Google Scholar</a>
+      <a href="https://mature-ai.de/" data-action="view_mature_ai">Mature AI</a>
+      <a href="../privacy.html">Privacy</a>
+      <button id="analytics-settings" type="button" hidden>Analytics settings</button>
+    </div>
+  </div></footer>
+</body>
+</html>

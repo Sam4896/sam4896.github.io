@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf6">
+  <title>Cutting the computing cost of choosing the next trial · Saksham Kiroriwal</title>
+  <meta name="description" content="When a design has many adjustable settings, choosing a new experiment can take more computing time than updating the model with the latest result.">
+  <meta property="og:title" content="Cutting the computing cost of choosing the next trial · Saksham Kiroriwal">
+  <meta property="og:description" content="When a design has many adjustable settings, choosing a new experiment can take more computing time than updating the model with the latest result.">
+  <meta property="og:type" content="article">
+  <meta name="author" content="Saksham Kiroriwal">
+  <meta property="og:site_name" content="saksham.kiroriwal">
+  <link rel="canonical" href="https://sam4896.github.io/research/boing.html">
+  <meta property="og:url" content="https://sam4896.github.io/research/boing.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","description":"When a design has many adjustable settings, choosing a new experiment can take more computing time than updating the model with the latest result.","url":"https://sam4896.github.io/research/boing.html","@type":"Article","headline":"Cutting the computing cost of choosing the next trial","mainEntityOfPage":"https://sam4896.github.io/research/boing.html","author":{"@type":"Person","@id":"https://sam4896.github.io/#person","name":"Saksham Kiroriwal","url":"https://sam4896.github.io/"},"articleSection":"Research","citation":[{"@type":"CreativeWork","name":"Timing results · Table 3, page 21","url":"https://arxiv.org/pdf/2612.15950#page=21"},{"@type":"CreativeWork","name":"BOING preprint","url":"https://arxiv.org/abs/2612.15950"},{"@type":"CreativeWork","name":"Related work on high-dimensional design","url":"https://sam4896.github.io/bo_information_geometry_page/"}]}</script>
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>
+    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    .lab .workbench { display:block }
+  </style></noscript>
+
+  <script defer src="../assets/bootstrap.js" data-site="https://sam4896.github.io/" data-page="research_boing"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="person">
+    <a class="identity" href="../index.html">
+      <img src="../assets/mark.svg" alt="" width="42" height="42">
+      <span><strong>Saksham Kiroriwal</strong><small>ML Research Scientist</small></span>
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="../index.html#work" data-action="view_experience">Experience</a>
+      <a href="../index.html#projects" data-action="view_projects">Projects</a>
+      <a href="../index.html#research" data-action="view_research">Research</a>
+      <a href="../index.html#updates" data-action="view_updates">Updates</a>
+    </nav>
+    <div class="actions">
+      <a class="outline" href="#contact" data-action="view_contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="wrap reading">
+        <a class="back" href="../index.html#research">← Research</a>
+        <div class="article-heading">
+          <p class="label">Preprint · 2026</p>
+          <h1>Cutting the computing cost of choosing the next trial</h1>
+          <p class="standfirst">When a design has many adjustable settings, choosing a new experiment can take more computing time than updating the model with the latest result.</p>
+        </div>
+        <div class="columns">
+          <div class="prose"><h2>A shorter search</h2>
+<p>My co-authors and I developed BOING to use the geometry of the model’s predictions to propose an update in a single step. I developed a GPU-based solver to make this approach practical for high-dimensional problems in BoTorch.</p>
+<h2>What we compared</h2>
+<p>We measured how long it took to choose a trial and how much time the full optimisation run took. On selected benchmarks, BOING sped up the selection step by more than 100× compared with L-BFGS.</p>
+<p>For example, on the Ant benchmark with LogEI, the selection step was 129× faster. The entire optimisation run was 5× faster because fitting the model and evaluating each trial still took time. The comparison covers computation in a benchmark, not the time needed to run a physical experiment.</p></div>
+
+          <details class="resources"><summary>Sources and related work</summary><a href="https://arxiv.org/pdf/2612.15950#page=21" data-action="view_source">Timing results · Table 3, page 21 <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+<a href="https://arxiv.org/abs/2612.15950" data-action="view_source">BOING preprint <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+<a href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_source">Related work on high-dimensional design <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></details>
+        </div>
+      </article>
+  </main>
+  <footer id="contact"><div class="wrap">
+    <div><h2>Get in touch</h2></div>
+    <div class="contact-list">
+      <a class="evidence-link" href="mailto:kiroriwal.saksham@gmail.com" data-action="contact_email">kiroriwal.saksham@gmail.com</a>
+      <a href="https://linkedin.com/in/saksham4k" data-action="view_linkedin">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=BEE4Qc0AAAAJ" data-action="view_scholar">Google Scholar</a>
+      <a href="https://mature-ai.de/" data-action="view_mature_ai">Mature AI</a>
+      <a href="../privacy.html">Privacy</a>
+      <button id="analytics-settings" type="button" hidden>Analytics settings</button>
+    </div>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf6">
+  <title>Predicting lens shape to plan better moulding trials · Saksham Kiroriwal</title>
+  <meta name="description" content="An optical lens can look flawless while its curvature falls outside the design specification. At Fraunhofer IPT, I developed a method to predict the lens profile and quantify how uncertain those predictions were. That helped engineers decide which settings to test next.">
+  <meta property="og:title" content="Predicting lens shape to plan better moulding trials · Saksham Kiroriwal">
+  <meta property="og:description" content="An optical lens can look flawless while its curvature falls outside the design specification. At Fraunhofer IPT, I developed a method to predict the lens profile and quantify how uncertain those predictions were. That helped engineers decide which settings to test next.">
+  <meta property="og:type" content="article">
+  <meta name="author" content="Saksham Kiroriwal">
+  <meta property="og:site_name" content="saksham.kiroriwal">
+  <link rel="canonical" href="https://sam4896.github.io/work/optical-glass.html">
+  <meta property="og:url" content="https://sam4896.github.io/work/optical-glass.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","description":"An optical lens can look flawless while its curvature falls outside the design specification. At Fraunhofer IPT, I developed a method to predict the lens profile and quantify how uncertain those predictions were. That helped engineers decide which settings to test next.","url":"https://sam4896.github.io/work/optical-glass.html","@type":"Article","headline":"Predicting lens shape to plan better moulding trials","mainEntityOfPage":"https://sam4896.github.io/work/optical-glass.html","author":{"@type":"Person","@id":"https://sam4896.github.io/#person","name":"Saksham Kiroriwal","url":"https://sam4896.github.io/"},"articleSection":"Case study","citation":[{"@type":"CreativeWork","name":"Our glass moulding study · SPIE Optifab","url":"https://doi.org/10.1117/12.2685230"},{"@type":"CreativeWork","name":"Mende et al. · Lookahead Bayesian optimisation · 2025","url":"https://doi.org/10.1016/j.procir.2025.02.137"}]}</script>
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>
+    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    .lab .workbench { display:block }
+  </style></noscript>
+
+  <script defer src="../assets/bootstrap.js" data-site="https://sam4896.github.io/" data-page="work_optical-glass"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="person">
+    <a class="identity" href="../index.html">
+      <img src="../assets/mark.svg" alt="" width="42" height="42">
+      <span><strong>Saksham Kiroriwal</strong><small>ML Research Scientist</small></span>
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="../index.html#work" data-action="view_experience">Experience</a>
+      <a href="../index.html#projects" data-action="view_projects">Projects</a>
+      <a href="../index.html#research" data-action="view_research">Research</a>
+      <a href="../index.html#updates" data-action="view_updates">Updates</a>
+    </nav>
+    <div class="actions">
+      <a class="outline" href="#contact" data-action="view_contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="wrap reading">
+        <a class="back" href="../index.html#research">← Research in practice</a>
+        <div class="article-heading">
+          <p class="label">SPIE Optifab · 2023</p>
+          <h1>Predicting lens shape to plan better moulding trials</h1>
+          <p class="standfirst">An optical lens can look flawless while its curvature falls outside the design specification. At Fraunhofer IPT, I developed a method to predict the lens profile and quantify how uncertain those predictions were. That helped engineers decide which settings to test next.</p>
+        </div>
+        <div class="columns">
+          <div class="prose"><h2>How I checked the predictions</h2>
+<p>I combined machine settings with sensor readings to predict the lens profile at several points. The challenge was knowing whether the model would work on unfamiliar parts.</p>
+<p>With data from 120 glass moulding experiments, the accuracy estimate depended on which trials we set aside for testing. We compared models across several balanced sets of trials so that unusual runs would not skew a single test.</p>
+<h2>What the sliders show</h2>
+<p>The dashed line marks the target profile. The shaded gap shows where the lens deviates from it. In this illustration, heat mostly changes the curvature and pressure affects edge thickness. Heating time changes how the lens fills out near its edges. A longer heating time has a bigger effect when the glass is hotter.</p>
+<p>The controls use relative values. The search tests one change at a time and keeps the settings that bring the lens closer to its target. Drag the divider to compare the two profiles.</p>
+<h2>Follow-up work at Fraunhofer IPT</h2>
+<p>In a later study, Hendrik Mende and colleagues at Fraunhofer IPT and RWTH Aachen used Bayesian optimisation to choose settings for several quality targets at once. Their 2025 paper cites our earlier prediction work and uses a separate set of experiments. My contribution was to the earlier study.</p></div>
+          <a class="evidence-link" href="../experiments/optical-glass.html" data-action="explore_cases">Try the interactive example <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+          <details class="resources"><summary>Sources and related work</summary><a href="https://doi.org/10.1117/12.2685230" data-action="view_source">Our glass moulding study · SPIE Optifab <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+<a href="https://doi.org/10.1016/j.procir.2025.02.137" data-action="view_source">Mende et al. · Lookahead Bayesian optimisation · 2025 <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></details>
+        </div>
+      </article>
+  </main>
+  <footer id="contact"><div class="wrap">
+    <div><h2>Get in touch</h2></div>
+    <div class="contact-list">
+      <a class="evidence-link" href="mailto:kiroriwal.saksham@gmail.com" data-action="contact_email">kiroriwal.saksham@gmail.com</a>
+      <a href="https://linkedin.com/in/saksham4k" data-action="view_linkedin">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=BEE4Qc0AAAAJ" data-action="view_scholar">Google Scholar</a>
+      <a href="https://mature-ai.de/" data-action="view_mature_ai">Mature AI</a>
+      <a href="../privacy.html">Privacy</a>
+      <button id="analytics-settings" type="button" hidden>Analytics settings</button>
+    </div>
+  </div></footer>
+</body>
+</html>

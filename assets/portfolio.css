@@ -1,0 +1,234 @@
+/* Homepage composition. Keep résumé printing independent of screen order. */
+@media screen {
+  .opening {
+    grid-template-columns:1.225fr 1fr;
+    align-items:stretch;
+    gap:0;
+    padding:clamp(12px,1.15vw,18px);
+    border-radius:26px;
+  }
+  [data-theme=light] .opening {
+    background:linear-gradient(112deg,#eef2e6,#e2ecda);
+    color:#142922;
+    --lime:#39621e;
+  }
+  .intro-copy {
+    container-type:inline-size; align-self:center;
+    padding:clamp(24px,2.35vw,36px) clamp(18px,1.9vw,30px) clamp(24px,2.35vw,36px) clamp(24px,3vw,48px)
+  }
+  .affiliations { font-size:clamp(.85rem,1.1vw,1.04rem); font-weight:550; letter-spacing:-.015em }
+  .affiliations span { color:var(--lime); margin:0 .45em }
+  /* Size the heading to keep the highlighted phrase together as the column changes width. */
+  .opening h1 { font-size:clamp(2rem,min(3.75vw,9.15cqw),3.57rem); line-height:1.045; margin-top:17px; max-width:23ch }
+  .intro-scope { margin-top:14px; font-size:clamp(1rem,1.32vw,1.22rem); line-height:1.48; letter-spacing:-.012em; text-wrap:pretty; color:#c9d7c9 }
+  [data-theme=light] .intro-scope { color:#41544a }
+  .hero-buttons { margin-top:23px; gap:12px }
+  .hero-buttons a { font-size:clamp(.9rem,1.1vw,1rem); padding-inline:17px; gap:12px; min-height:48px }
+  [data-theme=light] .hero-buttons .primary { background:#173f32 }
+  [data-theme=light] .hero-buttons .primary:hover { background:#245743 }
+  .opening .credentials { margin:15px 0 0; gap:4px 10px; font-size:.9rem }
+  .opening .credentials span { width:auto }
+  .featured-work {
+    display:grid; touch-action:pan-y pinch-zoom; user-select:none;
+    --story-ink:#f2faed; --point-edge:#19382d; --map:#cef698;
+    position:relative; isolation:isolate; overflow:hidden; border-radius:16px;
+    background:radial-gradient(ellipse at 60% 28%,#215344 0%,#102d26 58%,#0b211c);
+    color:#f8fff8;
+  }
+  .deployment { display:flex; flex-direction:column; justify-content:space-between }
+  .deployment-art { position:relative; flex:1; min-height:215px; overflow:clip }
+  .deployment-art::before {
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle,#cdffe450 1px,transparent 1.1px) center / 20px 20px;
+    mask-image:linear-gradient(to bottom,#0008,#0004 80%,transparent);
+  }
+  .deployment-art svg { width:100%; height:100%; object-fit:contain; position:absolute; inset:0; transition:scale .45s ease-out }
+  .deployment figcaption {
+    position:relative; display:block; margin:0; padding:0 clamp(24px,3vw,46px) 46px;
+    text-align:left; color:#cfe1d9; font-size:clamp(.98rem,1.22vw,1.14rem); line-height:1.44; text-wrap:pretty;
+  }
+  .deployment-label { display:flex; align-items:center; gap:10px; color:#d7ff77; font:600 .75rem/1.5 var(--mono); letter-spacing:.095em; text-transform:uppercase }
+  .deployment-label::before { content:""; width:7px; height:7px; border-radius:50%; background:#d7ff77; box-shadow:0 0 12px #cdff7270 }
+  .deployment strong { display:block; color:#fff; font:600 clamp(1.45rem,2.1vw,2rem)/1.12 var(--display); letter-spacing:-.038em; margin:7px 0 9px }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) { .deployment:hover svg { scale:1.045 } }
+
+  /* Slide adjacent panels together so the outgoing paper never covers the battery caption. */
+  .featured-work > [aria-hidden] { translate:0 0; transition:translate .38s cubic-bezier(.36,.03,.19,1) }
+  .featured-work > [aria-hidden=true] { pointer-events:none }
+  .featured-work .deployment[aria-hidden=true] { translate:-100% 0 }
+  .featured-research[aria-hidden=true] { translate:100% 0 }
+  .featured-research {
+    position:absolute; inset:4px 0 42px; container-type:size;
+    display:grid; place-items:center; grid-template-columns:100%;
+  }
+  .featured-research .paper-reel { width:min(100%,104cqh); }
+  .featured-research .paper-reel:not(.reel-ready) { width:min(92%,96cqh) }
+  .featured-research .paper-reel:not(.reel-ready) .paper-authors { display:none }
+  .featured-research .paper-reel:not(.reel-ready) .paper-title { font-size:4cqw }
+  .featured-research .paper-imprint b { font-size:5.7cqw }
+  .featured-research .paper-authors { font-size:3.25cqw }
+  .featured-research .paper-imprint span { font-size:3.1cqw }
+  .feature-dots {
+    position:absolute; inset:auto 0 0; display:flex; justify-content:center;
+    align-items:center; gap:0; z-index:2;
+  }
+  .feature-dots button { display:grid; place-items:center; width:44px; height:44px; border-radius:12px }
+  .feature-dots button:focus-visible { outline-offset:-4px; outline-color:white }
+  .feature-dots span { display:block; border-radius:10px; height:8px; width:8px; background:#9db6aa; overflow:hidden; transition:width .25s }
+  .feature-dots [aria-pressed=true] span { width:32px; background:#d7ff70 }
+  .feature-dots button:hover span { box-shadow:0 0 0 3px #ffffff38 }
+  .feature-dots [aria-pressed=true] span::after { content:""; display:block; height:100%; background:#d7ff70; transform-origin:left }
+  .featured-work.auto [aria-pressed=true] span { background:#688579 }
+  .featured-work.auto [aria-pressed=true] span::after { animation:feature-progress var(--card-time) linear both paused }
+  .featured-work.auto.rotating [aria-pressed=true] span::after { animation-play-state:running }
+  @keyframes feature-progress { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  @media (prefers-reduced-motion:no-preference) {
+    .featured-work .deployment[aria-hidden=false] .raised-cell { animation:lift-cell var(--lift-time,.875s) cubic-bezier(.16,.76,.26,1) both paused }
+    .featured-work.in-view .deployment[aria-hidden=false] .raised-cell { animation-play-state:running }
+  }
+  @keyframes lift-cell { from { transform:translate(294px,184px) } to { transform:translate(294px,112px) } }
+
+  /* Put career evidence first. The exact experience, skills and education text
+     is shared with the separate two-page document. */
+  #work { background:var(--bg); color:var(--text); --subtle:inherit; --text:inherit; --lime:inherit; --line:inherit }
+  .resume.embedded { display:flex; flex-direction:column; max-width:1360px; padding:clamp(42px,5vw,76px) 0 0 }
+  .embedded .cv-page { display:contents }
+  .embedded .print-owner { display:none }
+  .resume.embedded .resume-heading { padding-bottom:clamp(22px,2.7vw,38px); gap:clamp(18px,2.2vw,34px) }
+  .embedded .resume-portrait { width:clamp(100px,9vw,132px) }
+  .career-path { display:flex; align-items:center; flex-wrap:wrap; gap:.3em .65em; color:var(--subtle); font-size:.9rem; font-weight:550 }
+  .career-path span { color:var(--lime) }
+  .resume.embedded .cv-title { font-size:clamp(2rem,3.35vw,3.35rem) }
+  .slogan { font:italic clamp(1.08rem,1.47vw,1.38rem)/1.25 Georgia,serif; color:var(--subtle); margin-top:10px; letter-spacing:-.018em }
+  .embedded .job { grid-template-columns:minmax(210px,.39fr) minmax(0,1fr); gap:3vw; padding:30px 0 }
+  .embedded .job > div { position:relative; padding-left:23px }
+  .embedded .job > div::before {
+    content:""; position:absolute; left:1px; top:.5em; width:8px; height:8px; border-radius:50%; border:1.5px solid var(--lime);
+  }
+  .embedded .job:first-child > div::before { background:var(--lime); box-shadow:0 0 0 4px #94be432c }
+  .embedded .job li { font-size:1.01rem; grid-template-columns:minmax(122px,17%) 1fr }
+  .resume.embedded .job li+li { margin-top:16px }
+  .embedded .category { line-height:1.35; font-size:.79rem; padding:4px 8px; background:#89b84320 }
+  .resume.embedded .cv-experience { padding-bottom:clamp(34px,4vw,60px) }
+  #examples + .resume.embedded { padding-top:0 }
+  .resume.embedded section:is(.cv-skills,.cv-education),.resume.embedded #projects { padding:clamp(34px,4.2vw,64px) 0 }
+  .resume.embedded .cv-skills { order:1; display:block }
+  .resume.embedded .cv-education { order:2; display:block }
+  .embedded .skills { display:grid; grid-template-columns:1fr 1fr; gap:22px var(--gap); margin-top:26px }
+  .embedded .skills div { grid-template-columns: minmax(125px,30%) 1fr; gap:14px; align-items:baseline }
+  .embedded .skills div+div { margin:0 }
+  .embedded .skills dt,.embedded .skills dd { font-size:.97rem }
+  .embedded .skills div:last-child { grid-column:1/-1; grid-template-columns:calc(15% - var(--gap)*.15) 1fr }
+  .embedded .cv-education .cv-records { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3.5vw,60px); margin-top:26px }
+  .embedded .cv-education .cv-record { border-top:2px solid var(--line); padding-top:18px; margin:0 }
+  .embedded .cv-education .cv-record p { font-size:.96rem; margin-top:6px; color:var(--subtle) }
+  .embedded .cv-education .cv-record h4 { font-size:1.15rem }
+  .embedded #projects { display:block; border-top:0 }
+  .embedded #projects .cv-selected { display:block; padding:0; border:none }
+  .embedded section:is(.cv-selected,.cv-skills,.cv-education)>h3 { font:600 clamp(1.75rem,2.6vw,2.75rem)/1.1 var(--display); letter-spacing:-.04em }
+  .embedded .cv-selected .cv-records { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,3vw,54px); margin:28px 0 34px }
+  .embedded .cv-selected .cv-record { border-top:2px solid var(--lime); padding-top:18px; margin:0 }
+  .embedded .cv-selected .cv-record h4 { font-size:clamp(1.13rem,1.42vw,1.35rem); line-height:1.28; text-wrap:pretty }
+  .embedded .cv-selected .cv-record p { font-size:1rem; line-height:1.5; color:var(--subtle); margin-top:10px; text-wrap:pretty }
+  #projects .project-group { grid-column:1/-1; border-bottom:none; margin-bottom:-20px }
+  #projects .project-group summary { font-size:1.15rem }
+  #projects .projects a { text-decoration:none; color:inherit }
+  #projects .projects a:hover h3 { color:var(--lime) }
+  #projects .projects h3 { font-size:1.27rem }
+
+  /* The research reel sits beside the publication list, with every paper
+     reachable independently of the animation or the reader's motion setting. */
+  #examples { background:#1f43220a; border-block:1px solid var(--line); padding:14px 0 0 }
+  #examples .case-pager { top:calc(var(--case-inset) + 14px) }
+  .research-spread { display:grid; grid-template-columns:minmax(0,.69fr) minmax(0,1fr); gap:clamp(28px,4vw,70px); align-items:start }
+  .research-spread .story-row { gap:16px; padding-block:16px; font-size:clamp(1rem,1.29vw,1.14rem); line-height:1.35; letter-spacing:-.012em; grid-template-columns:minmax(130px,29%) 1fr auto }
+  .research-spread .byline { font-size:.85rem }
+  .research-spread .paper-reel {
+    --story-ink:#e7f3df; --point-edge:#1d291b; --map:#cef698;
+    padding:18px; background:#1e2d24; border-radius:16px;
+    position:sticky; top:24px;
+  }
+  [data-theme=light] .research-spread .paper-reel { --map:#396128; --point-edge:#eef6e6; --story-ink:#233824; background:#e6eedf }
+  .research-spread .reel-stage { overflow:visible }
+  .research-spread .reel-ready .paper-imprint b { font-size:5.7cqw }
+  .research-spread .reel-ready .paper-authors { font-size:3.25cqw }
+  .research-spread .reel-ready .paper-imprint span { font-size:3.1cqw }
+  #research { padding-top:clamp(40px,5vw,76px) }
+}
+@media screen and (max-width:1130px) {
+  .opening { grid-template-columns:1.14fr 1fr }
+  .intro-copy { padding:24px 18px }
+  .opening h1 { font-size:clamp(1.75rem,min(3.7vw,9.15cqw),2.7rem); margin-top:14px }
+  .hero-buttons { gap:9px; margin-top:22px }
+  .hero-buttons a { padding-inline:13px; gap:8px }
+  .opening .credentials { gap:4px 7px; font-size:.83rem }
+  .deployment-art { min-height:180px }
+  .deployment figcaption { padding:0 24px 45px }
+  .embedded .job { gap:24px }
+  .embedded .skills div { display:block }
+  .embedded .skills div:last-child { display:block }
+}
+@media screen and (min-width:960px) and (max-width:1050px) {
+  .hero-buttons a { width:auto }
+}
+@media screen and (max-width:860px) {
+  .embedded .job { grid-template-columns:1fr; gap:18px }
+  .embedded .job > div { padding-left:18px }
+  .embedded .job > div::before { top:.4em; width:7px; height:7px }
+  .embedded .cv-selected .cv-records { grid-template-columns:1fr }
+  .research-spread { grid-template-columns:1fr }
+  .research-spread .paper-reel { width:min(440px,100%); position:relative; top:auto; justify-self:center }
+  .embedded .cv-education .cv-records { grid-template-columns:1fr; gap:14px }
+  .embedded .cv-education .cv-record { padding-top:14px }
+  .embedded .cv-education .cv-record .date { margin-bottom:0 }
+  .embedded .skills { gap:16px 24px }
+}
+@media screen and (max-width:760px) {
+  .opening { grid-template-columns:1fr; border-radius:20px; padding:10px }
+  .intro-copy { padding:14px 10px 15px }
+  .affiliations { font-size:.84rem }
+  .affiliations span { margin-inline:.2em }
+  .opening h1 { font-size:clamp(1.55rem,9.2cqw,2.7rem); margin-top:12px; max-width:22ch }
+  .intro-scope { margin-top:11px; font-size:1rem }
+  .hero-buttons { margin-top:16px; gap:8px }
+  .hero-buttons a { font-size:.93rem }
+  .opening .credentials { margin-top:10px; gap:0 8px; font-size:.82rem }
+  .deployment { border-radius:13px; display:grid; grid-template-columns:35% 1fr; padding:18px 18px 40px; gap:8px; min-height:282px; align-items:center }
+  .deployment figcaption { padding:0; font-size:.91rem }
+  .deployment strong { font-size:1.25rem; margin:6px 0 }
+  .deployment-label { font-size:.65rem; letter-spacing:.065em; gap:7px }
+  .deployment-art { min-height:160px; margin:-8px 0 -8px -21px }
+  .deployment-art svg { width:100%; scale:1.25 }
+}
+@media screen and (max-width:600px) {
+  .resume.embedded .resume-heading { gap:14px; grid-template-columns:clamp(78px,24vw,114px) 1fr }
+  .embedded .resume-portrait { width:100% }
+  .career-path { font-size:.72rem; gap:.18em .42em; line-height:1.35 }
+  .resume.embedded .cv-title { font-size:clamp(1.52rem,6.6vw,1.95rem); margin-top:6px }
+  .slogan { font-size:1.02rem; margin-top:8px; text-wrap:pretty }
+  .embedded .job li { display:block; font-size:.98rem }
+  .embedded .category { margin:0 8px 2px 0; font-size:.78rem; padding:3px 6px }
+  .embedded .skills { grid-template-columns:1fr }
+  #projects .project-group summary span { display:block; margin:3px 0 0 }
+  .research-spread .story-row { grid-template-columns:1fr auto; gap:7px 16px; padding-block:19px }
+  .research-spread .paper-reel { padding-inline:10px }
+}
+@media screen and (max-width:500px) {
+  .deployment { grid-template-columns:1fr; gap:2px; padding:17px 19px 35px }
+  .deployment figcaption { grid-row:1 }
+  .deployment-art { min-height:118px; height:34vw; max-height:150px; margin:0 }
+  .deployment-art svg { scale:1.1 }
+  .deployment strong { font-size:1.35rem }
+  .opening .credentials { font-size:clamp(.73rem,3.2vw,.86rem); gap:2px 6px }
+}
+@media screen and (max-width:355px) {
+  .opening .credentials span { width:100% }
+  .opening .credentials { line-height:1.2 }
+  .embedded .resume-heading .career-path { display:block }
+}
+@media print {
+  #examples { display:none }
+  .embedded #projects { display:contents }
+  .embedded .project-group,.career-path,.slogan { display:none }
+  .embedded .print-owner { font-size:9pt }
+}

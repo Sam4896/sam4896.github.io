@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf6">
+  <title>Matching the shape of an optical lens · Saksham Kiroriwal</title>
+  <meta name="description" content="Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.">
+  <meta property="og:title" content="Matching the shape of an optical lens · Saksham Kiroriwal">
+  <meta property="og:description" content="Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.">
+  <meta property="og:type" content="website">
+  <meta name="author" content="Saksham Kiroriwal">
+  <meta property="og:site_name" content="saksham.kiroriwal">
+  <link rel="canonical" href="https://sam4896.github.io/experiments/optical-glass.html">
+  <meta property="og:url" content="https://sam4896.github.io/experiments/optical-glass.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","description":"Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.","url":"https://sam4896.github.io/experiments/optical-glass.html","@type":"WebPage","name":"Matching the shape of an optical lens"}</script>
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>
+    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    .lab .workbench { display:block }
+  </style></noscript>
+  <script defer src="../assets/search.js"></script>
+  <script defer src="../assets/trials.js"></script>
+  <script defer src="../assets/glass.js"></script>
+  <script defer src="../assets/bootstrap.js" data-site="https://sam4896.github.io/" data-page="experiments_optical-glass"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="person">
+    <a class="identity" href="../index.html">
+      <img src="../assets/mark.svg" alt="" width="42" height="42">
+      <span><strong>Saksham Kiroriwal</strong><small>ML Research Scientist</small></span>
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="../index.html#work" data-action="view_experience">Experience</a>
+      <a href="../index.html#projects" data-action="view_projects">Projects</a>
+      <a href="../index.html#research" data-action="view_research">Research</a>
+      <a href="../index.html#updates" data-action="view_updates">Updates</a>
+    </nav>
+    <div class="actions">
+      <a class="outline" href="#contact" data-action="view_contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="lab wrap" id="optical-glass"  >
+    <div class="case-heading">
+      <p class="case-title"><span>Industry use case:</span> Precision glass moulding</p>
+
+    </div>
+    <div class="workbench">
+      <div class="question">
+        <h1>Can you match <em>the lens shape?</em></h1>
+        <p class="case-goal"><strong>Goal</strong> Close the gap between the lens and the desired shape.</p>
+      </div>
+      <figure class="scene">
+        <div class="drawing"><canvas id="lens" width="1040" height="688" role="img" aria-label="A glass lens seen from the side. The dashed outline marks the target shape. The solid profile changes as you move the sliders."></canvas><div data-role="comparison" hidden>
+    <canvas data-role="before" width="1" height="1" aria-hidden="true"></canvas>
+    <span class="split-label before-label">Before</span>
+    <span class="split-label after-label">After</span>
+    <span class="divider" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" data-role="split"
+      aria-label="Drag to compare the original with the best result">
+  </div></div>
+        <figcaption>
+          <span class="key"><span data-role="result" id="result" aria-live="polite">Extend the heating time to narrow the gap</span></span>
+          <span class="caption"><span class="dash-key"></span> Target · Illustration</span>
+        </figcaption>
+      </figure>
+      <div class="controls">
+        <label class="slider" for="heat"><span>Heat</span>
+    <input type="range" id="heat" min="0" max="100" value="28">
+  </label><label class="slider" for="duration"><span>Heating time</span>
+    <input type="range" id="duration" min="0" max="100" value="31">
+  </label><label class="slider" for="press"><span>Pressure</span>
+    <input type="range" id="press" min="0" max="100" value="35">
+  </label>
+        <div class="choices">
+          <button type="button" class="primary" data-role="search">Find a better fit</button>
+          <button type="button"  data-role="suggest" id="suggest">Show example</button>
+        <button type="button" data-role="reset" id="reset"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>Reset</button></div>
+        <div class="trial-display" hidden>
+          <p data-role="progress" aria-live="polite">Testing moulding settings…</p>
+          <progress value="0" max="1" aria-label="Search progress"></progress>
+        </div>
+      </div>
+    </div>
+    <div class="evidence">
+      <p class="case-impact"><strong>Impact</strong> Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.</p>
+      <a class="case-link" href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass" aria-label="Read the Glass paper">Read the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    </div>
+  </section>
+
+  </main>
+  <footer id="contact"><div class="wrap">
+    <div><h2>Get in touch</h2></div>
+    <div class="contact-list">
+      <a class="evidence-link" href="mailto:kiroriwal.saksham@gmail.com" data-action="contact_email">kiroriwal.saksham@gmail.com</a>
+      <a href="https://linkedin.com/in/saksham4k" data-action="view_linkedin">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=BEE4Qc0AAAAJ" data-action="view_scholar">Google Scholar</a>
+      <a href="https://mature-ai.de/" data-action="view_mature_ai">Mature AI</a>
+      <a href="../privacy.html">Privacy</a>
+      <button id="analytics-settings" type="button" hidden>Analytics settings</button>
+    </div>
+  </div></footer>
+</body>
+</html>

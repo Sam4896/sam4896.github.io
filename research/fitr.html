@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf6">
+  <title>Can we scale optimization methods to high dimensions? · Saksham Kiroriwal</title>
+  <meta name="description" content="When engineers have hundreds of settings to adjust, deciding where to search can become a substantial part of the work. I developed FITR with my co-authors to narrow that search.">
+  <meta property="og:title" content="Can we scale optimization methods to high dimensions? · Saksham Kiroriwal">
+  <meta property="og:description" content="When engineers have hundreds of settings to adjust, deciding where to search can become a substantial part of the work. I developed FITR with my co-authors to narrow that search.">
+  <meta property="og:type" content="article">
+  <meta name="author" content="Saksham Kiroriwal">
+  <meta property="og:site_name" content="saksham.kiroriwal">
+  <link rel="canonical" href="https://sam4896.github.io/research/fitr.html">
+  <meta property="og:url" content="https://sam4896.github.io/research/fitr.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","description":"When engineers have hundreds of settings to adjust, deciding where to search can become a substantial part of the work. I developed FITR with my co-authors to narrow that search.","url":"https://sam4896.github.io/research/fitr.html","@type":"Article","headline":"Can we scale optimization methods to high dimensions?","mainEntityOfPage":"https://sam4896.github.io/research/fitr.html","author":{"@type":"Person","@id":"https://sam4896.github.io/#person","name":"Saksham Kiroriwal","url":"https://sam4896.github.io/"},"articleSection":"Research","citation":[{"@type":"CreativeWork","name":"NeurIPS presentation","url":"https://neurips.cc/media/neurips-2026/Slides/156134.pdf"},{"@type":"CreativeWork","name":"Bayesian Optimization with Fisher Information Geometry","url":"https://sam4896.github.io/bo_information_geometry_page/"},{"@type":"CreativeWork","name":"Full paper on arXiv","url":"https://arxiv.org/abs/2609.31107"},{"@type":"CreativeWork","name":"Related work on faster experiment selection","url":"https://arxiv.org/abs/2612.15950"}]}</script>
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>
+    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    .lab .workbench { display:block }
+  </style></noscript>
+
+  <script defer src="../assets/bootstrap.js" data-site="https://sam4896.github.io/" data-page="research_fitr"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="person">
+    <a class="identity" href="../index.html">
+      <img src="../assets/mark.svg" alt="" width="42" height="42">
+      <span><strong>Saksham Kiroriwal</strong><small>ML Research Scientist</small></span>
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="../index.html#work" data-action="view_experience">Experience</a>
+      <a href="../index.html#projects" data-action="view_projects">Projects</a>
+      <a href="../index.html#research" data-action="view_research">Research</a>
+      <a href="../index.html#updates" data-action="view_updates">Updates</a>
+    </nav>
+    <div class="actions">
+      <a class="outline" href="#contact" data-action="view_contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="wrap reading">
+        <a class="back" href="../index.html#research">← Research</a>
+        <div class="article-heading">
+          <p class="label">NeurIPS · 2026</p>
+          <h1>Can we scale optimization methods to high dimensions?</h1>
+          <p class="standfirst">When engineers have hundreds of settings to adjust, deciding where to search can become a substantial part of the work. I developed FITR with my co-authors to narrow that search.</p>
+        </div>
+        <div class="columns">
+          <div class="prose"><h2>How FITR chooses where to look</h2>
+<p>A small change to one setting can matter more than a large change to another. FITR uses a model’s predictions near a promising design to estimate which directions are worth exploring.</p>
+<p>This method builds on Bayesian optimisation. It uses Fisher information to adapt the search region to the sensitivity of the model.</p>
+<h2>Making it practical</h2>
+<p>I implemented a GPU algorithm to speed up experiment selection. The paper describes how we evaluated the method on benchmark problems and where it worked best.</p></div>
+
+          <details class="resources"><summary>Sources and related work</summary><a href="https://neurips.cc/media/neurips-2026/Slides/156134.pdf" data-action="view_source">NeurIPS presentation <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+<a href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_source">Bayesian Optimization with Fisher Information Geometry <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+<a href="https://arxiv.org/abs/2609.31107" data-action="view_source">Full paper on arXiv <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+<a href="https://arxiv.org/abs/2612.15950" data-action="view_source">Related work on faster experiment selection <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></details>
+        </div>
+      </article>
+  </main>
+  <footer id="contact"><div class="wrap">
+    <div><h2>Get in touch</h2></div>
+    <div class="contact-list">
+      <a class="evidence-link" href="mailto:kiroriwal.saksham@gmail.com" data-action="contact_email">kiroriwal.saksham@gmail.com</a>
+      <a href="https://linkedin.com/in/saksham4k" data-action="view_linkedin">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=BEE4Qc0AAAAJ" data-action="view_scholar">Google Scholar</a>
+      <a href="https://mature-ai.de/" data-action="view_mature_ai">Mature AI</a>
+      <a href="../privacy.html">Privacy</a>
+      <button id="analytics-settings" type="button" hidden>Analytics settings</button>
+    </div>
+  </div></footer>
+</body>
+</html>

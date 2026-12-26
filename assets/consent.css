@@ -1,0 +1,17 @@
+.analytics-consent {
+  position:fixed; z-index:20; inset:auto 16px 16px auto;
+  width:min(402px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto;
+  padding:22px; background:var(--bg); color:var(--text); border:1px solid var(--line);
+  box-shadow:0 12px 50px #10271a33; border-radius:16px; text-align:left;
+  font:400 .94rem/1.48 var(--sans)
+}
+.analytics-consent h2 { font-size:1.32rem; letter-spacing:-.03em; margin:0 0 9px }
+.analytics-consent p { color:var(--subtle); margin:0 }
+.analytics-consent a,.analytics-consent a:hover { color:inherit; text-decoration:underline; text-underline-offset:3px }
+.analytics-consent div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:17px }
+.analytics-consent button {
+  min-height:44px; padding:8px; border:1px solid var(--subtle); color:var(--text);
+  border-radius:8px; font-size:.91rem; font-weight:600; background:var(--bg)
+}
+.analytics-consent button:hover { color:var(--bg); background:var(--text) }
+@media print { .analytics-consent { display:none } }
