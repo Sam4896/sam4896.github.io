@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><defs>
+    <radialGradient id="work-ind-shadow"><stop stop-color="#185c49" stop-opacity=".31"/><stop offset="1" stop-color="#185c49" stop-opacity="0"/></radialGradient>
+    <linearGradient id="work-ind-tray" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4f6ed"/><stop offset=".42" stop-color="#b9daca"/><stop offset="1" stop-color="#739c8e"/></linearGradient>
+    <linearGradient id="work-ind-side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b5d3c6"/><stop offset=".46" stop-color="#799d90"/><stop offset="1" stop-color="#3f675d"/></linearGradient>
+    <linearGradient id="work-ind-deep"><stop stop-color="#123d39"/><stop offset=".2" stop-color="#326c61"/><stop offset=".34" stop-color="#559887"/><stop offset=".51" stop-color="#246256"/><stop offset=".81" stop-color="#123c38"/><stop offset="1" stop-color="#092f2b"/></linearGradient>
+    <linearGradient id="work-ind-emerald"><stop stop-color="#196248"/><stop offset=".24" stop-color="#479f75"/><stop offset=".37" stop-color="#79c79a"/><stop offset=".55" stop-color="#348863"/><stop offset=".84" stop-color="#155c47"/><stop offset="1" stop-color="#104936"/></linearGradient>
+    <linearGradient id="work-ind-crimp"><stop stop-color="#53786b"/><stop offset=".35" stop-color="#c6e7d8"/><stop offset="1" stop-color="#456b5c"/></linearGradient>
+    <linearGradient id="work-ind-cap" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e2f5e8"/><stop offset=".52" stop-color="#8ebaa9"/><stop offset="1" stop-color="#649987"/></linearGradient>
+    <linearGradient id="work-ind-terminal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edffc2"/><stop offset="1" stop-color="#a9d561"/></linearGradient>
+  </defs>
+  <ellipse cx="246" cy="196" rx="172" ry="34" transform="rotate(-8 246 196)" fill="url(#work-ind-shadow)"/>
+  <path d="M77 150v12q0 4 5 6l121 50q8 3 16 1l181-56q8-2 8-7v-12L211 204Z" fill="url(#work-ind-side)"/>
+  <path d="M211 204v15q4 0 8-1l181-55q8-2 8-7v-12Z" fill="#365f54" opacity=".45"/>
+  <path d="M82 145l180-54q8-2 15 1l125 48q11 4 2 9l-184 57q-8 3-16 0L82 155q-10-4 0-10Z" fill="url(#work-ind-tray)" stroke="#81ab99" stroke-width=".8"/>
+  <path d="M101 149l166-49 119 45-172 53Z" fill="#446c60" fill-opacity=".15" stroke="#f0fff8" stroke-opacity=".72"/>
+  <path d="m94 162 108 45q9 4 17 1l180-55" fill="none" stroke="#e3f6eb" stroke-opacity=".74"/>
+  <g fill="#526e65" stroke="#e2f7ec" stroke-width=".8"><ellipse cx="93" cy="150" rx="3.8" ry="1.7"/><ellipse cx="270" cy="96" rx="3.8" ry="1.7"/><ellipse cx="391" cy="145" rx="3.8" ry="1.7"/><ellipse cx="213" cy="203" rx="3.8" ry="1.7"/></g>
+  <ellipse cx="293" cy="126" rx="31" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="246" cy="140" rx="31" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="337" cy="146" rx="32" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="197" cy="154" rx="31" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="288" cy="160" rx="32" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="149" cy="167" rx="31" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="239" cy="174" rx="32" ry="10" fill="#2a594e" opacity=".21"/><ellipse cx="190" cy="188" rx="32" ry="10" fill="#2a594e" opacity=".21"/>
+  <g transform="translate(287 63)">
+    <path d="M-24 0v62a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-deep)"/>
+    <path d="M-24 0v6a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-24 57a24 8 0 0 0 48 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="24" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="20" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(240 72)">
+    <path d="M-24 0v67a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-emerald)"/>
+    <path d="M-24 0v6a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-24 62a24 8 0 0 0 48 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="24" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="20" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(331 79)">
+    <path d="M-25 0v66a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-deep)"/>
+    <path d="M-25 0v6a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-25 61a25 8 0 0 0 50 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="25" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="21" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(191 88)">
+    <path d="M-24 0v65a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-deep)"/>
+    <path d="M-24 0v6a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-24 60a24 8 0 0 0 48 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="24" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="20" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(282 92)">
+    <path d="M-25 0v67a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-emerald)"/>
+    <path d="M-25 0v6a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-25 62a25 8 0 0 0 50 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="25" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="21" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(143 99)">
+    <path d="M-24 0v67a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-deep)"/>
+    <path d="M-24 0v6a24 8 0 0 0 48 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-24 62a24 8 0 0 0 48 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="24" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="20" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(233 105)">
+    <path d="M-25 0v68a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-deep)"/>
+    <path d="M-25 0v6a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-25 63a25 8 0 0 0 50 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="25" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="21" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g><g transform="translate(184 121)">
+    <path d="M-25 0v66a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-emerald)"/>
+    <path d="M-25 0v6a25 8 0 0 0 50 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-25 61a25 8 0 0 0 50 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="25" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="21" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g>
+  <g transform="translate(282 33)">
+    <path d="M-26 0v85a26 8 0 0 0 52 0V0Z" fill="url(#work-ind-emerald)"/>
+    <path d="M-26 0v6a26 8 0 0 0 52 0V0Z" fill="url(#work-ind-crimp)"/>
+    <path d="M-26 80a26 8 0 0 0 52 0" fill="none" stroke="#b6f6d2" stroke-opacity=".32"/>
+    <ellipse rx="26" ry="8" fill="url(#work-ind-cap)" stroke="#98c8b3" stroke-width=".6"/>
+    <ellipse rx="22" ry="6" fill="none" stroke="#407668" stroke-opacity=".7"/>
+    <ellipse rx="13" ry="4" cy=".8" fill="#294d42"/>
+    <path d="M-11 -3v3a11 4 0 0 0 22 0v-3Z" fill="#679240"/>
+    <ellipse rx="11" ry="4" cy="-3" fill="url(#work-ind-terminal)" stroke="#e9ffbb" stroke-width=".5"/>
+  </g></svg>

@@ -13,7 +13,7 @@
   const paperIds = new Set([
     ...caseIds, 'fitr', 'boing', 'missing-measurements', 'quality-prediction', 'system-identification'
   ]);
-  const featureIds = new Set(['featured-industry', 'featured-research']);
+  const featureIds = new Set(['featured-marine', 'featured-systems', 'featured-research']);
   const manualTriggers = new Set(['dot', 'keyboard', 'swipe']);
   const automaticTriggers = new Set(['timer', 'scroll']);
 
@@ -24,11 +24,11 @@
     ['skills', '.cv-skills'], ['education', '.cv-education'],
     ['contact', '#contact'], ['archive', '.archive'], ['article', '.reading']
   ];
-  // Resolve inner placements first because the homepage cases and projects sit inside #work.
+  // Resolve the closest action area before falling back to the full résumé.
   const placementSelectors = [
     ['cases', '.lab, #examples'], ['projects', '#projects, .cv-selected'], ['hero', '.opening'],
     ['experience', '#work'], ['resume', '.resume'], ['research', '#research'], ['updates', '#updates'],
-    ['contact', '#contact'], ['navigation', '.mast'], ['archive', '.archive'], ['article', '.reading']
+    ['contact', '#contact'], ['navigation', '.mast, .home-navigation'], ['archive', '.archive'], ['article', '.reading']
   ];
   const demoButtons = [
     ['example', '[data-role="suggest"]'], ['reset', '[data-role="reset"]'],
@@ -113,8 +113,16 @@
     function onClick(event) {
       const target = inputTarget(event);
       if (!target || (event.type === 'auxclick' && event.button !== 1)) return;
-      const control = target.closest('a, button');
+      const control = target.closest('a, button, summary[data-topic]');
       if (!control || control.matches(':disabled, [aria-disabled="true"]')) return;
+      // Only count an expansion. A closing tap should not double the apparent interest.
+      if (control.matches('summary[data-topic]')) {
+        const topic = control.dataset.topic;
+        if (!control.parentElement.open && ['industry','research','software'].includes(topic)) {
+          record('view_experience', {placement:'experience', topic_id:topic});
+        }
+        return;
+      }
       const eventName = control.dataset.action;
       const lab = control.closest('.lab');
       if (portfolioActions.has(eventName)) {

@@ -1,0 +1,196 @@
+/* Only internal pages use this compact navigation and the full skills list. */
+.mast { min-height:100px; gap:clamp(20px,4.5vw,76px); justify-content:space-between; border-bottom:1px solid var(--line) }
+@media (max-width:1030px) {
+  .mast { gap:22px; min-height:86px }
+}
+@media (max-width:860px) {
+  .mast { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:16px 0 6px }
+  .mast nav { grid-row:2; grid-column:1/-1; justify-content:center; gap:32px }
+}
+@media (max-width:600px) {
+  .mast { padding:14px 0 10px; grid-template-columns: 1fr auto; gap:9px 5px }
+  .mast nav { display:flex; gap:0; justify-content:space-between; font-size:clamp(.79rem,3.55vw,.93rem) }
+  .mast .actions { gap:14px; font-size:.85rem }
+  .mast .actions a { gap:3px }
+}
+@media (max-width:600px) {
+  .mast .outline { padding:0; font-size:inherit; border:0; color:var(--lime) }
+}
+@media(max-width:370px) {
+  .mast .actions { gap:10px }
+  .mast .actions a { font-size:.78rem }
+}
+@media(max-width:370px) {
+  .mast { min-height:72px }
+}
+@media(max-width:1020px) {
+  .mast .actions { gap:15px }
+}
+@media(max-width:600px) {
+  .mast .actions { gap:10px }
+  .mast .actions a .arrow { display:none }
+}
+@media(max-width:600px) {
+  .mast { min-height:70px; padding-block:9px }
+}
+@media(max-width:399px) {
+  .mast .actions { gap:8px; font-size:.8rem }
+}
+@media(max-width:355px) {
+  .mast .actions { gap:7px }
+  .mast .actions a { font-size:.76rem }
+}
+.skills,.skills dd { margin:0 }
+.skills div { display:grid; grid-template-columns:170px 1fr; gap:12px }
+.skills div+div { margin-top:16px }
+.skills dt { font-weight:600 }
+.skills dd { color:var(--subtle) }
+@media (min-width:861px) and (max-width:1070px) {
+  .mast .actions,.mast nav { gap:12px }
+  .mast { gap:16px }
+}
+@media (max-width:600px) {
+  .mast nav a { min-height:40px }
+}
+.mast { min-height:84px; border-bottom:none; gap:30px }
+.mast .outline { border:none; font-weight:500; padding-inline:0 }
+.mast .outline:hover { color:var(--lime) }
+@media(max-width:860px) {
+  .mast { gap:4px 12px }
+}
+@media(max-width:600px) {
+  .mast { min-height:68px }
+  .mast .actions { gap:18px }
+}
+@media(max-width:360px) {
+  .mast .actions { gap:8px }
+}
+@media (max-width:600px) {
+  .skills div { grid-template-columns:1fr; gap:6px; font-size:1rem }
+}
+
+/* Standalone demo links use the regular two-row masthead on phones.
+   Reserve both rows before assigning the remainder of the screen to the lab. */
+@media screen and (max-width:860px) {
+  body:has(main > .lab) .mast { min-height:0; padding-block:0; row-gap:0 }
+  body:has(main > .lab) .mast nav a { min-height:36px }
+  main > .lab { --header-height:82px }
+  main > .lab .case-title span { display:inline }
+  main > .lab .drawing-space { min-height:min(15svh,130px) }
+}
+
+/* Standalone document layout and two-page CV printing. */
+.archive .reading-list { margin-top:52px }
+.archive .evidence-link { margin-top:28px }
+.reading,.resume { padding-block:clamp(28px,4vw,60px) clamp(60px,8vw,130px); max-width:1170px }
+.back { display:inline-flex; min-height:44px; align-items:center }
+.article-heading { margin-top:clamp(32px,4.6vw,72px); max-width:1020px }
+.article-heading h1 { margin-top:18px; max-width:25ch }
+.standfirst,.section h1+.standfirst { font-size:clamp(1.2rem,1.8vw,1.8rem); margin-top:24px; color:var(--subtle); max-width:60ch; letter-spacing:-.018em; line-height:1.45 }
+.prose { max-width:66ch; font-size:clamp(1.05rem,1.28vw,1.25rem); line-height:1.7 }
+.prose p+p { margin-top:1em }
+.prose h2 { font-size:clamp(1.6rem,2.1vw,2.15rem); letter-spacing:-.032em; margin-bottom:.55em }
+.prose h2:not(:first-child) { margin-top:1.8em }
+.resources { align-self:start }
+.resources a:not(.primary) { border-top:1px solid var(--line); padding-block:16px; font-size:1.02rem; line-height:1.4 }
+.resources a:not(.primary) .arrow { color:var(--lime) }
+.resume-heading { flex-wrap:wrap }
+.resume-heading .cv-title { margin-top:18px }
+.resume-heading .standfirst { margin-top:12px }
+.resume-links { flex-wrap:wrap; justify-content:start; margin:24px 0 36px }
+.resume-links a { display:inline-flex; gap:6px; align-items:center; min-height:44px }
+.resume a { color:var(--lime); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px }
+.resume section { display:grid; grid-template-columns:minmax(155px,.36fr) 1fr; gap:var(--gap); padding:36px 0; border-top:1px solid var(--line); font-size:1.08rem; line-height:1.6 }
+.resume section > :is(h2,h3) { font-size:1.55rem; letter-spacing:-.03em }
+.resume :is(.job,.cv-record) :is(h3,h4) { font:600 1.25rem/1.35 var(--sans); letter-spacing:-.02em }
+.resume .date { margin-block:3px 12px }
+.resume ul { padding-inline-start:1.1em }
+.resume li+li,.resume section p:not(.date)+p { margin-top:.5em }
+
+@media(max-width:860px) {
+  .resources { margin-top:10px }
+  .resume section { grid-template-columns:100%; gap:20px }
+  .resume-heading .standfirst { margin-top:8px }
+}
+@media(max-width:600px) {
+  .resume-heading .cv-title,.article-heading h1,.archive h1 { font-size:clamp(2rem,8.5vw,2.8rem) }
+  .resume-links { gap:3px 16px; margin-bottom:20px }
+  .archive .reading-list { margin-top:32px }
+  .resume section { padding-block:26px; font-size:1rem }
+  .standfirst,.section h1+.standfirst { font-size:1.2rem }
+}
+.reading { max-width:830px }
+.article-heading { margin-top:30px }
+.article-heading h1 { font-size:clamp(2rem,4vw,3.5rem); line-height:1.1 }
+.columns { margin-top:34px; padding-top:34px; border-top:1px solid var(--line) }
+.prose { max-width:none }
+.columns .evidence-link { margin-top:22px; white-space:normal; display:inline-flex }
+.resources { margin-top:20px; border-block:1px solid var(--line) }
+.resume section.cv-experience { display:block }
+.resume .cv-experience .job:first-child { border:none }
+.resume .cv-experience .job:last-child { padding-bottom:0 }
+.cv-running-head { color:var(--subtle); margin-block:28px 20px }
+.cv-record+.cv-record { margin-top:24px }
+.cv-record p { margin-top:6px }
+.cv-list a { font-weight:600 }
+@media screen {
+  .resume-heading { display:grid; grid-template-columns:auto 1fr auto; gap:clamp(20px,2.4vw,36px) }
+  .resume-portrait { width:clamp(120px,12vw,160px); height:auto; border-radius:12px }
+  .resume-heading a.primary { background:#203629; color:#f8faee; box-shadow:none; text-decoration:none }
+  .resume-heading a.primary:hover { background:#365941 }
+  .resume-actions { display:flex; gap:12px; justify-self:start }
+  #print { min-width:44px; font-weight:550 }
+  .resume .job a { font-weight:600 }
+}
+@media screen and (max-width:860px) {
+  .resume-heading { grid-template-columns:auto 1fr; gap:14px clamp(14px,3vw,24px) }
+  .resume-portrait { grid-row:span 2; width:clamp(88px,28vw,144px) }
+  .resume-heading .primary { justify-self:start }
+}
+@media screen and (max-width:600px) {
+  .resume .resume-portrait { grid-row:1 }
+  .resume-actions { grid-column:2 }
+  .resume-heading .standfirst { text-wrap:balance }
+  .resume-heading .cv-title { margin-top:8px }
+  .resume-heading .label span { display:none }
+  .resume-heading .primary { font-size:.92rem; padding:9px 14px }
+}
+@page {size:A4; margin:12mm 14mm}
+@media print {
+  :root,[data-theme=light] { --text:#19201b; --bg:white; --subtle:#303832; --lime:#21472a; --line:#bbb; color-scheme:light }
+  .mast,footer,.resume-actions,.skip,.back,.resume .arrow,.resume-portrait { display:none }
+  .resume { padding:0; width:100%; --resume-columns:115pt 1fr; text-wrap:pretty }
+  .cv-page+.cv-page { break-before:page }
+  .resume-heading .label { font-size:9pt }
+  .resume-heading .cv-title { margin:4pt 0 2pt; font-size:24pt }
+  .resume-heading .standfirst { font-size:12pt; margin-top:1pt }
+  .resume-links { margin:6pt 0 8pt; font-size:10pt }
+  .resume-links a { min-height:0 }
+  .resume section { padding:8pt 0; font-size:10pt; line-height:1.3 }
+  .resume section,.resume .skills div,.resume .job li,.resume .job > div {
+    grid-template-columns:var(--resume-columns); gap:10pt; align-items:baseline
+  }
+  .cv-page:first-child section:last-child { display:block }
+  .cv-page:first-child section:last-child :is(h2,h3) { margin-bottom:6pt }
+  .resume .cv-record .date { margin-bottom:3pt }
+  .resume .cv-list li+li { margin-top:3pt }
+  .resume .cv-list { padding:0 }
+  .resume section > :is(h2,h3) { font-size:12pt }
+  .resume :is(.job,.cv-record) :is(h3,h4) { font-size:11pt }
+  .resume .date, .resume .job .date { font-size:9pt; margin:2pt 0 4pt }
+  .resume a { text-decoration:none }
+  .resume .job { padding:5pt 0; display:block; break-inside:avoid }
+  .resume .job > div { display:grid; grid-template-columns:var(--resume-columns) auto }
+  .resume .job :is(h3,h4,.role,.date) { margin:0 }
+  .resume .job :is(h3,h4) { font-size:11.5pt }
+  .resume .job .role { font-size:9.5pt }
+  .resume .job li { font-size:9.7pt; line-height:1.32; margin-top:4pt }
+  .resume .job li+li { margin-top:3pt }
+  .category { align-self:auto; padding:0; background:none; font-size:9pt }
+  .resume .skills div { font-size:9.5pt; line-height:1.25 }
+  .resume .skills div+div { margin-top:3.5pt }
+  .cv-running-head { display:block; margin:0 0 10pt; font-size:10pt }
+  .cv-record+.cv-record { margin-top:8pt }
+  .cv-record p { margin-top:2pt }
+  .cv-list li,.cv-record li { break-inside:avoid }
+}

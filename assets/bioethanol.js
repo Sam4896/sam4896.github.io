@@ -303,6 +303,7 @@
     const suggest = lab.querySelector('[data-role="suggest"]');
     const reset = lab.querySelector('[data-role="reset"]');
     if (!canvas || !result || !suggest || !reset || sliders.some(slider => !slider)) return;
+    const methodLabel = suggest.textContent;
 
     const context = canvas.getContext('2d');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -348,7 +349,7 @@
       canvas.setAttribute('aria-label', descriptions.join(' '));
       const message = resultMessage(targetSignals);
       if (result.textContent !== message) result.textContent = message;
-      const actionLabel = puzzle.demo ? 'Back to mine' : 'Show me';
+      const actionLabel = puzzle.demo ? 'Back to mine' : methodLabel;
       if (suggest.textContent !== actionLabel) suggest.textContent = actionLabel;
     }
 

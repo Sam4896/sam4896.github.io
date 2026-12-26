@@ -10,24 +10,17 @@
   const rendererUrl = new URL('carbon.js', document.currentScript.src);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Keep the hero switch and both paper timelines synchronized at the same playback speed.
-  const batteryMilliseconds = 5000;
-  const liftMilliseconds = 875;
+  // Scale the visible time, model motion and fades together. A manual selection still holds.
+  const speed = Number(gallery.dataset.speed);
+  const chapterMilliseconds = 5000 / speed;
+  gallery.style.setProperty('--journey-speed', speed);
   const researchSpeed = 1.5;
-  const researchMilliseconds = 16000 / researchSpeed;
-  // Hold the final paper before the CSS loop fades back to the first question.
-  const lastPaperHold = researchMilliseconds * 0.94;
   research.style.setProperty('--reel-duration', (20000 / researchSpeed) + 'ms');
-  gallery.style.setProperty('--reel-duration', researchMilliseconds + 'ms');
-  gallery.style.setProperty('--lift-time', liftMilliseconds + 'ms');
   let activeIndex = 0;
   let manuallySelected = false;
-  let hovering = false;
   let hasKeyboardFocus = false;
   let galleryVisible = false;
   let researchVisible = false;
-  let firstScroll = true;
-  let scrollRequested = false;
   let elapsed = 0;
   let startedAt = null;
   let switchTimer;
@@ -35,6 +28,7 @@
   let proximity;
   let requested = false;
   let drawingFailed = false;
+  let researchStylesReady = false;
 
   /** Give each reel its own animation clock and canvas, shared only with its two stories. */
   function createReelPlayer(reel) {
@@ -82,7 +76,7 @@
         drawSheet = window.createFormingFigure(forming.querySelector('canvas'));
       }
       // The first illustration is SVG and can start while the sheet renderer loads.
-      const enabled = supported && !reducedMotion.matches && !drawingFailed && drawSheet !== null;
+      const enabled = supported && researchStylesReady && !reducedMotion.matches && !drawingFailed && drawSheet !== null;
       reel.classList.toggle('reel-ready', enabled);
       if (enabled && selected && !selectedPreviously) {
         for (const animation of reel.getAnimations({subtree:true})) animation.currentTime = 0;
@@ -93,68 +87,69 @@
     };
   }
 
-  const playFeature = createReelPlayer(gallery.querySelector('.paper-reel'));
   const playResearch = createReelPlayer(research);
 
-  /** Load the common drawing library only on demand. The first card needs just its SVG. */
+  /** Load the common drawing library only on demand. The opening has its own lightweight drawing. */
   function prepareDrawings() {
     if (requested) return;
     requested = true;
     proximity?.disconnect();
     examples.removeEventListener('focusin', prepareDrawings);
-    const script = document.createElement('script');
-    script.src = rendererUrl.href;
-    script.addEventListener('load', syncVisibility);
-    script.addEventListener('error', () => {
-      drawingFailed = true;
+    // Until the animation stylesheet arrives, both real citations remain readable.
+    const motion = document.createElement('link');
+    motion.rel = 'stylesheet';
+    motion.href = new URL('research-motion.css', rendererUrl).href;
+    motion.addEventListener('load', () => {
+      researchStylesReady = true;
       syncVisibility();
-      examples.querySelector('[data-role="result"]').textContent = 'Drawing unavailable. Read the paper below.';
     });
-    document.head.append(script);
+    document.head.append(motion);
+    // Fetch in parallel, then initialise the shared search before the renderers use it.
+    for (const asset of ['search.js', 'trials.js', 'carbon.js']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = new URL(asset, rendererUrl).href;
+      if (asset === 'carbon.js') script.addEventListener('load', syncVisibility);
+      script.addEventListener('error', () => {
+        drawingFailed = true;
+        syncVisibility();
+        examples.querySelector('[data-role="result"]').textContent = 'Drawing unavailable. Read the paper below.';
+      });
+      document.head.append(script);
+    }
   }
 
-  /** Count visible reading time only. Hovering over a card holds the current slide. */
+  /** Keep elapsed visible time when focus, gestures or visibility interrupt playback. */
   function stopCountdown() {
     clearTimeout(switchTimer);
     if (startedAt !== null) elapsed += performance.now() - startedAt;
     startedAt = null;
   }
 
-  /** Synchronize both reels and the switching timer after visibility or input changes. */
+  /** Coordinate the timeline and the research illustration with their own visibility. */
   function syncVisibility() {
     stopCountdown();
     const inView = galleryVisible && !document.hidden;
     const automatic = !manuallySelected && !reducedMotion.matches;
-    const rotating = inView && automatic && !hovering && !hasKeyboardFocus && !gesture;
-    const duration = activeIndex === 0 ? batteryMilliseconds : researchMilliseconds;
-    gallery.style.setProperty('--card-time', duration + 'ms');
+    const rotating = inView && automatic && !hasKeyboardFocus && !gesture;
+    gallery.style.setProperty('--card-time', chapterMilliseconds + 'ms');
     gallery.classList.toggle('in-view', inView);
     gallery.classList.toggle('auto', automatic);
     gallery.classList.toggle('rotating', rotating);
 
-    if (inView && activeIndex === 1 && !reducedMotion.matches) prepareDrawings();
-    const holdFinalPaper = activeIndex === 1 && automatic && elapsed >= lastPaperHold;
-    playFeature(activeIndex === 1, inView && !holdFinalPaper && (rotating || manuallySelected));
     playResearch(true, researchVisible && !document.hidden);
     if (!rotating) return;
     startedAt = performance.now();
-    if (activeIndex === 1 && !holdFinalPaper) {
-      switchTimer = setTimeout(syncVisibility, Math.ceil(lastPaperHold - elapsed));
-      return;
-    }
-    // An early scroll may shorten the hold, but never interrupt the lift itself.
-    const deadline = scrollRequested ? liftMilliseconds : duration;
-    switchTimer = setTimeout(() => selectCard(1 - activeIndex, scrollRequested ? 'scroll' : 'timer'),
-      Math.max(0, Math.ceil(deadline - elapsed)));
+    switchTimer = setTimeout(() => selectCard((activeIndex + 1) % cards.length, 'timer'),
+      Math.max(0, Math.ceil(chapterMilliseconds - elapsed)));
   }
 
   /** Switch cards without moving the page. A manual selection takes precedence over autoplay. */
   function selectCard(index, trigger) {
     stopCountdown();
     const previousDwell = Math.round(elapsed);
-    firstScroll = false;
-    scrollRequested = false;
-    manuallySelected = trigger !== 'timer' && trigger !== 'scroll';
+    manuallySelected = trigger !== 'timer';
+    gallery.dataset.chapter = cards[index].id;
     activeIndex = index;
     elapsed = 0;
     cards.forEach((card, position) => {
@@ -162,8 +157,7 @@
       dots[position].setAttribute('aria-pressed', String(position === index));
     });
     syncVisibility();
-    // A future metrics listener can distinguish explicit choices from automatic changes.
-    // Nothing is stored or sent by the preview.
+    // Motion and the opt-in observer distinguish deliberate input from automatic transitions.
     gallery.dispatchEvent(new CustomEvent('feature-change', {
       bubbles:true, detail:{card:cards[index].id, trigger, previousDwell}
     }));
@@ -175,18 +169,14 @@
   controls.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
-    const index = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - activeIndex;
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1
+      : (activeIndex + step + cards.length) % cards.length;
     selectCard(index, 'keyboard');
     dots[index].focus({preventScroll:true});
   });
   controls.addEventListener('focusin', () => { hasKeyboardFocus = true; syncVisibility(); });
   controls.addEventListener('focusout', () => { hasKeyboardFocus = false; syncVisibility(); });
-  gallery.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { hovering = true; syncVisibility(); }
-  });
-  gallery.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') { hovering = false; syncVisibility(); }
-  });
   gallery.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || controls.contains(event.target)) return;
     gesture = {pointer:event.pointerId, startX:event.clientX, startY:event.clientY};
@@ -197,30 +187,36 @@
   /** Only purposeful horizontal gestures select a card. Native vertical scrolling stays free. */
   function finishGesture(event) {
     if (!gesture || gesture.pointer !== event.pointerId) return;
-    const horizontal = Math.abs(event.clientX - gesture.startX);
+    const displacement = event.clientX - gesture.startX;
+    const horizontal = Math.abs(displacement);
     const vertical = Math.abs(event.clientY - gesture.startY);
     gesture = null;
     if (event.type === 'pointerup' && horizontal >= 36 && horizontal > vertical * 1.4) {
-      selectCard(1 - activeIndex, 'swipe');
+      const step = displacement < 0 ? 1 : -1;
+      selectCard((activeIndex + step + cards.length) % cards.length, 'swipe');
     } else {
       syncVisibility();
     }
   }
   for (const event of ['pointerup','pointercancel','lostpointercapture']) gallery.addEventListener(event, finishGesture);
 
-  /** Advance on the first downward scroll only if most of the opening card remains readable. */
-  function onFirstScroll() {
-    if (!firstScroll || reducedMotion.matches || window.scrollY < 32) return;
-    firstScroll = false;
-    const bounds = gallery.getBoundingClientRect();
-    const shown = Math.min(innerHeight, bounds.bottom) - Math.max(0, bounds.top);
-    if (!galleryVisible || shown < bounds.height * .6 || manuallySelected || hasKeyboardFocus) return;
-    scrollRequested = true;
-    syncVisibility();
+  // The text and buttons are server rendered. Only request the three decorative
+  // illustrations as their cards approach the viewport, including in file previews.
+  const artwork = gallery.ownerDocument.querySelectorAll('.topic-art img[data-art]');
+  if ('IntersectionObserver' in window) {
+    const nearCard = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        nearCard.unobserve(entry.target);
+        entry.target.src = new URL(entry.target.dataset.art, rendererUrl).href;
+      }
+    }, {rootMargin:'160px 0px'});
+    for (const image of artwork) nearCard.observe(image);
+  } else {
+    for (const image of artwork) image.src = new URL(image.dataset.art, rendererUrl).href;
   }
 
   controls.hidden = false;
-  window.addEventListener('scroll', onFirstScroll, {passive:true});
   document.addEventListener('visibilitychange', syncVisibility);
   reducedMotion.addEventListener('change', syncVisibility);
   if ('IntersectionObserver' in window) {
@@ -244,6 +240,6 @@
     researchVisible = true;
     prepareDrawings();
   }
-  if (['#examples','#carbon-fiber','#research'].includes(location.hash)) prepareDrawings();
+  if (['#examples','#carbon-fiber','#optical-glass','#bioethanol','#research'].includes(location.hash)) prepareDrawings();
   syncVisibility();
 }());

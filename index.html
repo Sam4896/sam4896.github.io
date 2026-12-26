@@ -26,307 +26,244 @@
   <script src="./assets/theme.js"></script>
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/portfolio.css">
+  <link rel="stylesheet" href="./assets/navigation.css">
+  <script defer src="./assets/navigation.js"></script>
+  <script defer src="./assets/voyage.js"></script>
   <noscript><style>
-    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    #theme,#print,.lab .scene,.lab .controls,.case-position,.topic-art { display:none }
+    .work-topic summary { min-height:0; aspect-ratio:auto; grid-template-columns:1fr; padding-right:52px }
     .lab .workbench { display:block }
   </style></noscript>
-  <script defer src="./assets/search.js"></script>
-  <script defer src="./assets/trials.js"></script>
+  <script defer src="./assets/demo-layout.js"></script>
   <script defer src="./assets/opening.js"></script>
   <script defer src="./assets/carousel.js"></script>
   <script defer src="./assets/bootstrap.js" data-site="https://sam4896.github.io/" data-page="home"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast wrap" id="person">
-    <a class="identity" href="./index.html">
-      <img src="./assets/mark.svg" alt="" width="42" height="42">
-      <span><strong>Saksham Kiroriwal</strong><small>ML Research Scientist</small></span>
-    </a>
-    <nav aria-label="Portfolio">
-      <a href="./index.html#work" data-action="view_experience">Experience</a>
-      <a href="./index.html#projects" data-action="view_projects">Projects</a>
-      <a href="./index.html#research" data-action="view_research">Research</a>
-      <a href="./index.html#updates" data-action="view_updates">Updates</a>
-    </nav>
-    <div class="actions">
-      <a class="outline" href="#contact" data-action="view_contact">Contact</a>
+  <header class="home-navigation" id="person">
+    <div class="home-navigation__inner">
+      <a class="identity" href="#overview">
+        <img src="./assets/mark.svg" width="38" height="38" alt="">
+        <span>
+          <strong>Saksham Kiroriwal</strong>
+          <small>ML Research Scientist</small>
+        </span>
+      </a>
+      <nav class="home-navigation__links" aria-label="Portfolio navigation">
+        <details class="home-navigation__sections">
+          <summary>
+            <span class="home-navigation__visually-hidden">Sections, current section</span>
+            <span data-current-section>Overview</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="home-navigation__menu">
+            <a href="#overview" data-section="overview" aria-current="location">Overview</a>
+            <a href="#work" data-section="work" data-action="view_experience">Experience</a>
+            <a href="#examples" data-section="examples" data-action="explore_cases">Use cases</a>
+            <a href="#projects" data-section="projects" data-action="view_projects">Projects</a>
+            <a href="#research" data-section="research" data-action="view_research">Research</a>
+            <a href="./index.html#updates" data-section="updates" data-action="view_updates">Updates</a>
+            <a href="#contact" data-section="contact" data-action="view_contact">Contact</a>
+            <div class="home-navigation__menu-resume"><a href="./resume.html" data-action="view_resume">Résumé <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </details>
+        <div class="home-navigation__shortcuts">
+          <a href="#work" data-action="view_experience">Experience</a>
+          <a href="#research" data-action="view_research">Research</a>
+          <a href="./resume.html" data-action="view_resume">Résumé <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="home-navigation__contact" href="#contact" data-action="view_contact">Get in touch</a>
+        </div>
+      </nav>
       <button id="theme" type="button" aria-label="Switch to dark mode">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></g>
-          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
-        </svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.8A8.8 8.8 0 0 1 9.2 3.1a9 9 0 1 0 11.7 11.7Z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
       </button>
     </div>
+    <div class="home-navigation__progress" aria-hidden="true"></div>
   </header>
   <main id="main">
-    <section class="wrap opening" aria-label="Profile">
-    <div class="intro-copy">
-      <p class="affiliations">Fraunhofer IOSB <span aria-hidden="true">·</span> PhD candidate at KIT</p>
-      <h1>I develop AI methods that help industries <span>optimize their processes.</span></h1>
-      <p class="intro-scope">My work spans industrial process optimization, ML software development, foundation models and inference methods.</p>
-      <div class="hero-buttons">
-        <a class="primary" href="#work" data-action="view_experience">View my experience <span aria-hidden="true">↓</span></a>
-        <a href="#examples" data-action="explore_cases">Explore industry use cases <span aria-hidden="true">↓</span></a>
+    <section class="opening" id="overview" aria-label="Profile">
+    <div class="wrap cover">
+      <div class="intro-copy">
+        <p class="affiliations">
+          <img src="./assets/saksham-kiroriwal.webp" alt="Saksham Kiroriwal" width="48" height="48">
+          <span>ML Research Scientist at Fraunhofer<small>PhD candidate at Karlsruhe Institute of Technology</small></span>
+        </p>
+        <h1>I turn <span class="term">cutting-edge</span> <span class="term">AI research</span> into <span>measurable impact for industry.</span></h1>
+        <p class="slogan">From navigating oceans to navigating uncertainty</p>
+        <div class="hero-buttons">
+          <a class="primary" href="#work" data-action="view_experience">Explore my work <span aria-hidden="true">↓</span></a>
+          <a href="#examples" data-action="explore_cases">Try a demo <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true"><path d="M5 3l11 7-11 7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+          <a href="#research" data-action="view_research">Research <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="credentials"><span>Published in</span>
+          <a href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_paper" data-paper="fitr">NeurIPS 2026</a>
+          <i aria-hidden="true">·</i>
+          <a href="https://doi.org/10.1016/j.compositesa.2026.109851" data-action="view_paper" data-paper="carbon-fiber">Composites Part A</a>
+        </p>
       </div>
-      <p class="credentials"><span>Published in</span>
-        <a href="https://sam4896.github.io/bo_information_geometry_page/" aria-describedby="fitr-title" data-action="view_paper" data-paper="fitr">NeurIPS 2026</a>
-        <i aria-hidden="true">·</i>
-        <a href="https://doi.org/10.1016/j.compositesa.2026.109851" aria-describedby="forming-title" data-action="view_paper" data-paper="carbon-fiber">Composites Part A</a>
-      </p>
-    </div>
-    <div class="featured-work" role="region" aria-roledescription="carousel" aria-label="Featured work">
-      <figure id="featured-industry" class="deployment" aria-hidden="false">
-        <div class="deployment-art" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
-  <defs>
-    <radialGradient id="ambient-light">
-      <stop stop-color="#65cfa2" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#65cfa2" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="tray-shadow">
-      <stop stop-color="#010d0b" stop-opacity=".65"/>
-      <stop offset="1" stop-color="#010d0b" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tray-surface" x1=".04" y1=".03" x2=".84" y2=".99">
-      <stop stop-color="#48786b"/>
-      <stop offset=".49" stop-color="#25493f"/>
-      <stop offset="1" stop-color="#132e28"/>
-    </linearGradient>
-    <linearGradient id="tray-front" x1="0" y1="0" x2=".89" y2="1">
-      <stop stop-color="#315e51"/>
-      <stop offset="1" stop-color="#111f1c"/>
-    </linearGradient>
-    <linearGradient id="tray-side" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#112c25"/>
-      <stop offset="1" stop-color="#28594c"/>
-    </linearGradient>
-    <linearGradient id="steel-side">
-      <stop stop-color="#20453b"/>
-      <stop offset=".11" stop-color="#669a82"/>
-      <stop offset=".28" stop-color="#97c5ad"/>
-      <stop offset=".51" stop-color="#477866"/>
-      <stop offset=".81" stop-color="#254e43"/>
-      <stop offset=".94" stop-color="#2e6253"/>
-      <stop offset="1" stop-color="#58957f"/>
-    </linearGradient>
-    <linearGradient id="lit-steel-side">
-      <stop stop-color="#376d51"/>
-      <stop offset=".13" stop-color="#9bcf87"/>
-      <stop offset=".29" stop-color="#d4eba6"/>
-      <stop offset=".5" stop-color="#79a879"/>
-      <stop offset=".78" stop-color="#316957"/>
-      <stop offset=".94" stop-color="#3f7f63"/>
-      <stop offset="1" stop-color="#84b57c"/>
-    </linearGradient>
-    <linearGradient id="side-shade" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#112b24" stop-opacity=".08"/>
-      <stop offset=".18" stop-color="#122e27" stop-opacity="0"/>
-      <stop offset="1" stop-color="#102720" stop-opacity=".35"/>
-    </linearGradient>
-    <linearGradient id="steel-cap" x1="0" y1="0" x2="1" y2=".88">
-      <stop stop-color="#d6e8d2"/>
-      <stop offset=".52" stop-color="#85b8a4"/>
-      <stop offset="1" stop-color="#457c6b"/>
-    </linearGradient>
-    <linearGradient id="lit-cap" x1="0" y1="0" x2="1" y2=".93">
-      <stop stop-color="#f2f8bd"/>
-      <stop offset=".58" stop-color="#b5da91"/>
-      <stop offset="1" stop-color="#6c9e76"/>
-    </linearGradient>
-    <linearGradient id="projected-light" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#effab8"/>
-      <stop offset="1" stop-color="#9ed877" stop-opacity=".39"/>
-    </linearGradient>
-
-    <g id="cell-socket">
-      <ellipse rx="34" ry="13" fill="#132e27" stroke="#81ab8d" stroke-width=".65"/>
-      <ellipse rx="29.5" ry="10" fill="#0e231e" stroke="#385a4f" stroke-width=".6"/>
-      <path d="M-30 4c4 4 15 7 28 7" stroke="#a4bc9b" stroke-opacity=".42" stroke-linecap="round" stroke-width=".65"/>
-    </g>
-    <g id="tray-fastener">
-      <ellipse rx="4.65" ry="2.05" fill="#152d27" stroke="#8eb3a1" stroke-width=".55"/>
-      <path d="m-2.1-.4 4.2 .8" stroke="#a7c5b3" stroke-width=".6" stroke-linecap="round"/>
-    </g>
-    <path id="cell-wall" d="M-27-67C-27-72.6-14.9-77 0-77s27 4.4 27 10v65C27 3.6 14.9 8 0 8S-27 3.6-27-2z"/>
-    <g id="cell-wall-detail">
-      <use href="#cell-wall" fill="url(#side-shade)"/>
-      <path d="M-27-67v65C-27 3.6-14.9 8 0 8S27 3.6 27-2v-65" stroke="#b3ddc1" stroke-opacity=".63" stroke-width=".7"/>
-      <path d="M-27-9C-27-3.5-14.9 1 0 1s27-4.5 27-10" stroke="#143a30" stroke-opacity=".67" stroke-width=".75"/>
-      <path d="M-26.8-7C-26.8-1.6-14.8 2.8 0 2.8s26.8-4.4 26.8-9.8m-50-47v39" stroke="#d5efd2" stroke-opacity=".47" stroke-width=".65" stroke-linecap="round"/>
-      <path d="M19-50v37" stroke="#c2e9d8" stroke-opacity=".2" stroke-width=".52" stroke-linecap="round"/>
-    </g>
-    <g id="cell-cap-detail">
-      <ellipse cy="-67" rx="25.4" ry="8.5" stroke="#224d40" stroke-opacity=".75" stroke-width=".65"/>
-      <ellipse cy="-67" rx="22" ry="7" fill="#396353" fill-opacity=".21" stroke="#e6f4ce" stroke-opacity=".65" stroke-width=".64"/>
-      <ellipse cy="-66.5" rx="13" ry="4.65" fill="#1e463c" stroke="#426d5e" stroke-width=".7"/>
-      <path d="M-10.5-70.6v3.2c0 2.2 4.7 3.9 10.5 3.9s10.5-1.7 10.5-3.9v-3.2" fill="#649482" stroke="#b4d2b3" stroke-width=".68"/>
-      <ellipse cy="-70.6" rx="10.5" ry="3.85" fill="url(#steel-cap)" stroke="#e6f2cf" stroke-width=".7"/>
-      <path d="M-6.7-71.2c1.9-1 5.3-1.6 8.6-1.3M-21.5-68.6c2.4-2.4 7.7-4.1 13.2-4.7" stroke="#f2f7d8" stroke-opacity=".77" stroke-width=".7" stroke-linecap="round"/>
-      <path d="M-26.3-64.8c1.9 5 13.3 8.7 26.3 8.7s24.4-3.7 26.3-8.7" stroke="#d0e7ce" stroke-opacity=".57" stroke-width=".82"/>
-    </g>
-    <g id="steel-cell">
-      <use href="#cell-wall" fill="url(#steel-side)"/>
-      <use href="#cell-wall-detail"/>
-      <ellipse cy="-67" rx="27" ry="10" fill="url(#steel-cap)" stroke="#c1dec5" stroke-width=".76"/>
-      <use href="#cell-cap-detail"/>
-    </g>
-  </defs>
-
-  <ellipse cx="284" cy="148" rx="203" ry="141" fill="url(#ambient-light)"/>
-  <ellipse cx="277" cy="254" rx="209" ry="49" fill="url(#tray-shadow)"/>
-  <g stroke="#8ac0a2" stroke-width=".65">
-    <path d="m58 228 284 71 148-126M70 248l258 64M106 252l-20 17m78-2-20 17m79-2-20 17m79-2-20 17m114-41 23 6m5-31 23 6m4-30 24 6m4-30 24 6" opacity=".22"/>
-    <path d="m81 187 107-87 278 65M64 199l8 2m129-96 6-5m252 69 7-5m-8 73 14 3" opacity=".4" stroke-dasharray="2 4"/>
-    <path d="M86 267v6m-3-3h6m377-111v10m-5-5h10M342 295v8m-4-4h8" opacity=".58"/>
-  </g>
-
-  <path d="M88 222l256 63v12L92 235q-4-1-4-5z" fill="url(#tray-front)" stroke="#77988a" stroke-width=".75"/>
-  <path d="m344 285 104-87v8q0 3-3 5l-101 86z" fill="url(#tray-side)" stroke="#638c7d" stroke-width=".75"/>
-  <path d="m89 219 101-83q3-2 7-1l248 60q5 1 2 4l-99 84q-3 3-8 2L91 224q-6-2-2-5z" fill="url(#tray-surface)" stroke="#a6c5a9" stroke-width="1"/>
-  <path d="m103 220 92-77 239 56-94 79z" stroke="#83a997" stroke-opacity=".54" stroke-width=".7"/>
-  <path d="m111 219 225 55 89-74M201 148l215 51M108 228l218 53m29-1 78-66" stroke="#99c3a9" stroke-opacity=".55" stroke-width=".55"/>
-  <path d="m168 173 238 57m-267-32 238 57m-191-16 87-74m-2 94 87-74" stroke="#99c3a9" stroke-opacity=".36" stroke-width=".65" stroke-dasharray="2 3"/>
-  <use href="#tray-fastener" x="197" y="143"/>
-  <use href="#tray-fastener" x="105" y="221"/>
-  <use href="#tray-fastener" x="339" y="278"/>
-  <use href="#tray-fastener" x="433" y="199"/>
-  <path d="m294 282 31 7m38-17 23-19" stroke="#c6ec91" stroke-opacity=".82" stroke-width="1.3" stroke-linecap="round"/>
-  <path d="m126 238 5 1.2m2-.4 5 1.2m2-.4 5 1.2m2-.4 5 1.2" stroke="#a6c4a4" stroke-opacity=".55" stroke-width=".8" stroke-linecap="round"/>
-
-  <use href="#cell-socket" x="207" y="171"/>
-  <use href="#cell-socket" x="294" y="192"/>
-  <use href="#cell-socket" x="381" y="213"/>
-  <use href="#cell-socket" x="151" y="215"/>
-  <use href="#cell-socket" x="238" y="236"/>
-  <use href="#cell-socket" x="325" y="257"/>
-
-  <use href="#steel-cell" x="207" y="168" opacity=".91"/>
-  <use href="#steel-cell" x="381" y="210" opacity=".88"/>
-  <g transform="translate(294 192)">
-    <ellipse rx="27" ry="9.8" fill="#83bd6d" fill-opacity=".13" stroke="#ceec9e" stroke-width=".9"/>
-    <ellipse rx="22" ry="7.45" stroke="#ceec9e" stroke-opacity=".58" stroke-width=".65" stroke-dasharray="2 3"/>
-    <path d="M-27-2v-77m54 77v-77M0-4v-75" stroke="url(#projected-light)" stroke-width=".9" stroke-dasharray="2 3.5" stroke-linecap="round"/>
-    <path d="M-5 0H5M0-2v4" stroke="#d8f6ac" stroke-width=".8" stroke-linecap="round"/>
-  </g>
-  <use href="#steel-cell" x="151" y="212" opacity=".92"/>
-  <use href="#steel-cell" x="238" y="233"/>
-  <use href="#steel-cell" x="325" y="254"/>
-
-  <g class="raised-cell" transform="translate(294 112)">
-    <use href="#cell-wall" fill="url(#lit-steel-side)"/>
-    <use href="#cell-wall-detail"/>
-    <ellipse cy="-67" rx="27" ry="10" fill="url(#lit-cap)" stroke="#e6f4b4" stroke-width="1"/>
-    <use href="#cell-cap-detail"/>
-    <ellipse cy="-70.6" rx="10.4" ry="3.7" fill="url(#lit-cap)" stroke="#f1f8cb" stroke-width=".7"/>
-    <path d="M-6.7-71.2c1.9-1 5.3-1.6 8.6-1.3m-21.6 22v31m-6.7 15c2.5 4.8 13.4 8.6 26.4 8.6 6.3 0 12.5-.9 17.4-2.5" stroke="#f4fac6" stroke-opacity=".84" stroke-width=".9" stroke-linecap="round"/>
-  </g>
-  <g stroke="#c9eda0" stroke-width=".75" stroke-linecap="round" opacity=".54">
-    <path d="M325 44h20l17 8m-35 47h20l20-11" stroke-dasharray="2 3"/>
-    <path d="M362 50v4m-2-2h4m3 34v4m-2-2h4"/>
-  </g>
-</svg></div>
-        <figcaption>
-          <span class="deployment-label">Deployed software</span>
-          <strong>Battery manufacturing</strong>
-          <span>Developed ML software to help plan experiments for battery manufacturing for OEM.</span>
-        </figcaption>
-      </figure>
-      <div id="featured-research" class="featured-research" role="img"
-        aria-label="Research published at NeurIPS and in Composites Part A" aria-hidden="true">
-        <div class="paper-reel">
-    <div class="reel-stage" aria-hidden="true"><div class="paper-story fitr-story">
-    <p class="story-question">Which design should we test next?</p>
-    <div class="story-figure"><svg class="search-map" viewBox="0 -50 592 435" fill="none" aria-hidden="true">
+      <div class="featured-work" data-chapter="featured-research" data-speed="2.25" role="region" aria-label="Career path, most recent field first">
+        <div class="journey-scene" aria-hidden="true">
+    <div class="sky-orbit"></div>
+    <div class="journey-model" id="featured-marine" aria-hidden="true"><svg class="liner" viewBox="0 0 760 428" fill="none" aria-hidden="true">
     <defs>
-      <path id="featured-terrain" vector-effect="non-scaling-stroke"
-        d="M-166 23C-185-31-131-91-55-104C8-115 30-58 85-65C144-69 202-42 183 13C158 74 105 53 62 80C-27 139-141 102-166 23Z"/>
-      <radialGradient id="featured-topography">
-        <stop offset=".2" stop-color="white"/><stop offset="1" stop-color="black"/>
-      </radialGradient>
-      <mask id="featured-feather"><ellipse cx="270" cy="164" rx="270" ry="166" fill="url(#featured-topography)"/></mask>
+      <linearGradient id="ship-steel" x2="0.15" y2="1">
+        <stop stop-color="#4f9d99"/><stop offset=".14" stop-color="#155563"/>
+        <stop offset=".7" stop-color="#0b3346"/><stop offset="1" stop-color="#0b222d"/>
+      </linearGradient>
+      <linearGradient id="ship-bridge">
+        <stop stop-color="#578a8d"/><stop offset=".48" stop-color="#c5dac6"/><stop offset="1" stop-color="#f8ebc6"/>
+      </linearGradient>
+      <pattern id="cargo-ribs" width="4" height="16" patternUnits="userSpaceOnUse">
+        <rect width="1.7" height="16" fill="#051d31" opacity=".28"/>
+        <path d="M3 0v16" stroke="#fff4cc" stroke-opacity=".15"/>
+      </pattern>
+      <g id="freight">
+        <rect width="43" height="16" rx=".8" stroke="#082a34" stroke-width=".7"/>
+        <rect width="43" height="16" fill="url(#cargo-ribs)"/>
+        <path d="M1 1h41" stroke="#dcfff2" opacity=".6"/>
+      </g>
+      <pattern id="cabin-windows" width="8" height="9" patternUnits="userSpaceOnUse">
+        <rect width="5.6" height="5" x="1" y="2" fill="#102f40"/>
+        <rect width="5.6" height="1" x="1" y="2" fill="#307572"/>
+      </pattern>
+      <pattern id="railing" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#c1d9cb" stroke-width=".85"/></pattern>
     </defs>
-    <g mask="url(#featured-feather)" stroke="currentColor" stroke-opacity=".52" stroke-width="1">
-      <g transform="translate(301 149) rotate(-12)"><use href="#featured-terrain" transform="scale(0.250)"/><use href="#featured-terrain" transform="scale(0.332)"/><use href="#featured-terrain" transform="scale(0.414)"/><use href="#featured-terrain" transform="scale(0.496)"/><use href="#featured-terrain" transform="scale(0.578)"/><use href="#featured-terrain" transform="scale(0.660)"/><use href="#featured-terrain" transform="scale(0.742)"/><use href="#featured-terrain" transform="scale(0.824)"/><use href="#featured-terrain" transform="scale(0.906)"/><use href="#featured-terrain" transform="scale(0.988)"/><use href="#featured-terrain" transform="scale(1.070)"/><use href="#featured-terrain" transform="scale(1.152)"/><use href="#featured-terrain" transform="scale(1.234)"/></g>
-    </g>
-    <g fill="currentColor" opacity=".8"><circle cx="72" cy="166" r="3.7"/><circle cx="133" cy="107" r="3.7"/><circle cx="173" cy="221" r="3.7"/><circle cx="239" cy="79" r="3.7"/><circle cx="228" cy="182" r="3.7"/><circle cx="292" cy="248" r="3.7"/><circle cx="345" cy="166" r="3.7"/><circle cx="333" cy="66" r="3.7"/><circle cx="398" cy="85" r="3.7"/><circle cx="462" cy="191" r="3.7"/><circle cx="486" cy="136" r="3.7"/><circle cx="173" cy="52" r="3.7"/><circle cx="258" cy="270" r="3.7"/><circle cx="109" cy="265" r="3.7"/></g>
-    <g class="search-area">
-      <ellipse cx="270" cy="165" rx="127" ry="114" fill="currentColor" fill-opacity=".09"
-        stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-      <ellipse cx="270" cy="165" rx="114" ry="103" stroke="currentColor" stroke-opacity=".45"
-        stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>
-    </g>
-    <g class="chosen-point">
-      <circle cx="358" cy="125" r="20" fill="currentColor" fill-opacity=".18"/>
-      <circle cx="358" cy="125" r="8" fill="currentColor" stroke="var(--point-edge)" stroke-width="3"/>
-      <path d="M367 115 396 74h49" stroke="currentColor" stroke-width="1.5"/>
-      <text x="400" y="65" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="currentColor">Next trial</text>
+    <g class="ship-motion">
+      <g stroke="#85aba6" stroke-width="1.1">
+        <path d="M113 246v-47m-25 46v-20m17-16h16m-13-5h10M191 171v-55m-14 40h29m-23-8h16m-10-24h5m29 54v-35m-58 32v-39M610 236v-59m-14 15h24m-10 5 30 33m-31-48-47 55"/>
+        <path d="M113 201 78 244m113-114-32 48m32-48 38 49" stroke-width=".65"/>
+        <path d="M251 239v-41m149 43v-38m70 28v-33" stroke-width="2"/>
+      </g>
+      <g fill="#e1ffc2"><circle cx="191" cy="116" r="2"/><circle cx="610" cy="177" r="1.8"/></g>
+      <path d="M114 244v-29h14v-15l-4-10h18l6 18v33" fill="#21505a"/>
+      <path d="M123 190h20l-3-7h-19z" fill="#102937"/>
+      <path d="M125 196h19l2 7h-20" fill="#de8651"/>
+      <path d="M133 249v-26h17v-44h67v32h9v39" fill="url(#ship-bridge)"/>
+      <path d="M151 191h19v33h-19z" fill="#53838a"/>
+      <path d="M143 172h85l-6 15h-73zM170 161h32v10h-32z" fill="#e1e4c4"/>
+      <path d="M145 174h81l-2 6h-77zM170 191h46v25h-46z" fill="url(#cabin-windows)"/>
+      <path d="M143 171h87m-83 16h74m-70 11h65m-65 9h65m-65 9h65" stroke="#72a1a1" stroke-width="2"/>
+      <path d="M172 178h25m-3 17h4m-13 9h4m18-26h9" stroke="#ffe697" stroke-width="3"/>
+      <path d="M137 242v-13h34v11m44-20h15v25" fill="#344b54"/>
+      <path d="M146 220h15l4 4-5 5h-15l-5-5z" fill="#e8995a"/>
+      <g transform="translate(236 241)"><use href="#freight" y="0" fill="#197976"/><use href="#freight" y="-17" fill="#45928a"/></g><g transform="translate(281 241)"><use href="#freight" y="0" fill="#317585"/><use href="#freight" y="-17" fill="#206579"/><use href="#freight" y="-34" fill="#dfa35c"/></g><g transform="translate(326 241)"><use href="#freight" y="0" fill="#469781"/><use href="#freight" y="-17" fill="#285269"/><use href="#freight" y="-34" fill="#197976"/></g><g transform="translate(371 241)"><use href="#freight" y="0" fill="#45928a"/><use href="#freight" y="-17" fill="#d09058"/></g><g transform="translate(416 241)"><use href="#freight" y="0" fill="#206579"/><use href="#freight" y="-17" fill="#dfa35c"/><use href="#freight" y="-34" fill="#469781"/></g><g transform="translate(461 241)"><use href="#freight" y="0" fill="#285269"/><use href="#freight" y="-17" fill="#197976"/></g><g transform="translate(506 241)"><use href="#freight" y="0" fill="#d09058"/><use href="#freight" y="-17" fill="#317585"/></g><g transform="translate(551 241)"><use href="#freight" y="0" fill="#dfa35c"/></g>
+      <path d="M79 243h154v13h343l11-22h77l-13 14-24 34-8 9H130l-15-17-21-5z" fill="url(#ship-steel)" stroke="#77b6ae" stroke-width="1.1"/>
+      <path d="M83 250h142l8 9h345l12-21h69" stroke="#c3e3ca" stroke-width="1.3"/>
+      <path d="M130 291h490l13-17-84 6H119z" fill="#cb7050"/>
+      <path d="M125 285h502l-7 6H131z" fill="#6f3f42"/>
+      <path d="M80 243v-6h151v6zm507-9v-6h74v6z" fill="url(#railing)"/>
+      <path d="M80 237h151m356-9h74m-427 24h342" stroke="#e1efc9" stroke-width="1"/>
+      <g fill="#032733"><ellipse cx="631" cy="246" rx="5" ry="3"/><ellipse cx="616" cy="246" rx="4" ry="2.5"/><path d="M145 256h11v4h-11zm15 0h12v4h-12z"/></g>
+      <path d="M618 264h7m-9 4h6m-9 4h6M137 273h9" stroke="#d7f0cc"/>
+      <path d="M103 265h69m16 0h5m5 0h12m374-15h25" stroke="#e2c57d" stroke-width="2" stroke-dasharray="3 4"/>
     </g>
   </svg></div>
-    <div class="paper-sheet">
-      <div class="paper-imprint"><b>NeurIPS</b><span>2026</span></div>
-      <p class="paper-title" id="featured-fitr-title">Bayesian Optimization with <mark>Fisher Information Geometry</mark>: Gradient Bounds and Trust-Region Methods</p>
-      <p class="paper-authors"><strong>Saksham Kiroriwal</strong>, Julius Pfrommer, Jürgen Beyerer</p>
-      <p class="paper-finding">Focus the search on promising designs.</p>
-    </div>
-  </div><div class="paper-story forming-story">
-    <p class="story-question">Where should we grip the sheet?</p>
-    <div class="story-figure"><canvas width="600" height="396" class="forming-figure"></canvas></div>
-    <div class="paper-sheet">
-      <div class="paper-imprint"><b>Composites Part A</b><span>2026</span></div>
-      <p class="paper-title" id="featured-forming-title">Bayesian optimization and guided over-instrumented <mark>gripper design</mark> for thermoforming of composite materials</p>
-      <p class="paper-authors">F. Doehner, J. Mitsch, <strong>Saksham Kiroriwal</strong> et al.</p>
-      <p class="paper-finding">Moving the grippers reduced wrinkles.</p>
-    </div>
-  </div></div>
+    <div class="journey-model" id="featured-systems" aria-hidden="true"><svg viewBox="0 0 760 428" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="metal-arm" x2=".3" y2="1">
+        <stop stop-color="#eaffdc"/><stop offset=".35" stop-color="#96c9b9"/>
+        <stop offset=".5" stop-color="#498a8b"/><stop offset=".92" stop-color="#256370"/><stop offset="1" stop-color="#163d48"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#9cd1b9" stroke-width="1.5">
+      <path d="M192 287v-13l18-6 8-28h65l13 28 20 7v12z" fill="url(#metal-arm)"/>
+      <path d="M224 248 284 96l53 24-64 143z" fill="url(#metal-arm)"/>
+      <path d="M247 231 297 124" stroke="#144154" stroke-width="9"/>
+      <path d="M319 81 478 131l-5 43-174-36z" fill="url(#metal-arm)"/>
+      <path d="m337 113 114 33" stroke="#1b4850" stroke-width="10"/>
+      <path d="M218 248Q249 68 309 63Q512 96 500 145" stroke="#76b8b2" stroke-width="3"/>
+      <path d="m463 159 32 37 22-18-22-36z" fill="url(#metal-arm)"/>
+      <g transform="translate(249 251)">
+      <circle r="29" fill="#0b303d" stroke="#90d5c6" stroke-width="2"/>
+      <circle r="22.04" stroke="#467880" stroke-width="4"/>
+      <circle r="13.05" fill="#1d5b5e" stroke="#c6ff9e" stroke-width="1.5"/>
+      <circle r="6.67" fill="#d9fbd7"/>
+    </g><g transform="translate(309 109)">
+      <circle r="32" fill="#0b303d" stroke="#90d5c6" stroke-width="2"/>
+      <circle r="24.32" stroke="#467880" stroke-width="4"/>
+      <circle r="14.4" fill="#1d5b5e" stroke="#c6ff9e" stroke-width="1.5"/>
+      <circle r="7.36" fill="#d9fbd7"/>
+    </g><g transform="translate(479 153)">
+      <circle r="23" fill="#0b303d" stroke="#90d5c6" stroke-width="2"/>
+      <circle r="17.48" stroke="#467880" stroke-width="4"/>
+      <circle r="10.35" fill="#1d5b5e" stroke="#c6ff9e" stroke-width="1.5"/>
+      <circle r="5.29" fill="#d9fbd7"/>
+    </g><g transform="translate(505 186)">
+      <circle r="14" fill="#0b303d" stroke="#90d5c6" stroke-width="2"/>
+      <circle r="10.64" stroke="#467880" stroke-width="4"/>
+      <circle r="6.3" fill="#1d5b5e" stroke="#c6ff9e" stroke-width="1.5"/>
+      <circle r="3.22" fill="#d9fbd7"/>
+    </g>
+      <g class="grasp">
+        <path d="M486 200h38v10h-38z" fill="#afd2b1"/>
+        <path d="m488 211-14 10 5 14m43-24 14 10-5 14" stroke="#d0eee0" stroke-width="5"/>
+        <path d="m481 228 24-10 24 10v23l-24 11-24-11z" fill="#3ba49e" stroke="#ddff8b"/>
+        <path d="m481 228 24 11 24-11m-24 11v22" stroke="#ebffbc"/>
+      </g>
+      <path d="M448 279h114m-114 6h114" stroke="#7ab1a4" stroke-width="3"/>
+    </g>
+  </svg></div>
+    <div class="journey-model" id="featured-research" aria-hidden="false"></div>
+    <canvas class="sea" width="760" height="428"></canvas>
   </div>
-      </div>
-      <div class="feature-dots" role="group" aria-label="Choose featured work" hidden>
-        <button type="button" aria-controls="featured-industry" aria-pressed="true" aria-label="Battery manufacturing" data-action="show_deployment"><span></span></button>
-        <button type="button" aria-controls="featured-research" aria-pressed="false" aria-label="Research papers" data-action="show_research"><span></span></button>
+        <div class="feature-dots" role="group" aria-label="Explore my career path" hidden>
+          <button type="button" aria-controls="featured-research" aria-pressed="true" data-action="show_research"><span>Machine learning</span></button><button type="button" aria-controls="featured-systems" aria-pressed="false" data-action="show_systems"><span>Mechatronics</span></button><button type="button" aria-controls="featured-marine" aria-pressed="false" data-action="show_marine"><span>Marine engineering</span></button>
+        </div>
+        <noscript><style>#featured-marine { opacity:1; transform:none }</style>Machine learning → Mechatronics → Marine engineering</noscript>
       </div>
     </div>
   </section>
-    <section class="work-section" id="work" tabindex="-1" aria-label="Experience and qualifications">
-    <div class="wrap resume embedded" data-print-title="Saksham-Kiroriwal-Resume">
-      <div class="resume-heading">
-        <img class="resume-portrait" src="./assets/saksham-kiroriwal.webp" alt="" width="272" height="272" loading="lazy">
-        <div>
-          <p class="print-owner">Saksham Kiroriwal · Résumé</p>
-          <p class="career-path">Marine engineering <span aria-hidden="true">→</span> Mechatronics <span aria-hidden="true">→</span> Machine learning</p>
-          <h2 class="cv-title">Professional experience</h2>
-          <p class="slogan">From navigating oceans to navigating uncertainty.</p>
-        </div>
-        <a class="primary full-resume-link" href="./resume.html" data-action="view_resume">View full résumé <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
-      </div>
-      <section class="cv-experience">
-
-        <div class="history"><article class="job">
-    <div>
-      <h3>Fraunhofer IOSB</h3>
-      <p class="role">Machine Learning Research Scientist</p>
-      <p class="date">Karlsruhe · Feb 2023 – present</p>
+    <section class="wrap cv-experience" id="work" tabindex="-1">
+    <div class="section-title">
+      <h2>Selected work</h2>
+      <a class="evidence-link" href="./resume.html" data-action="view_resume">View full résumé <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
     </div>
-    <ul><li><span class="category">Industrial ML</span><span>Developed and deployed ML software for battery manufacturing for a German OEM. Process engineers used it to plan new experiments. Directly helped in ramp-up time for the process.</span></li><li><span class="category">Agentic AI</span><span>Co-developed an agentic harness for a locally deployed LLM to support business development for the project acquisition team.</span></li><li><span class="category">Design optimisation</span><span>Co-developed AI methods for optimising gripper parameters with process engineers and materials scientists at KIT and Fraunhofer as part of the DFG-funded <a href="https://mature-ai.de/" data-action="view_mature_ai">MATURE.AI</a> project.</span></li><li><span class="category">GPU computing</span><span>Developed <a href="https://arxiv.org/abs/2612.15950" data-action="view_paper" data-paper="boing">BOING</a>, a GPU-based solver for high-dimensional experiment selection in BoTorch (over 100× speedup versus L-BFGS on selected benchmarks).</span></li><li><span class="category">Probabilistic ML</span><span>Built an ML library that combines probabilistic graphical models such as <a href="https://openreview.net/forum?id=4yOonIO4QD" data-action="view_paper" data-paper="missing-measurements">POGPN</a> with foundation models to quantify uncertainty in engineering processes.</span></li><li><span class="category">Publications</span><span>Published research on high-dimensional optimisation at <a href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_paper" data-paper="fitr">NeurIPS 2026</a> and on composite thermoforming in <a href="https://doi.org/10.1016/j.compositesa.2026.109851" data-action="view_paper" data-paper="carbon-fiber">Composites Part A</a>.</span></li></ul>
-  </article>
-<article class="job">
-    <div>
-      <h3>Fraunhofer IPT</h3>
-      <p class="role">Assistant Researcher</p>
-      <p class="date">Aachen · Jan 2022 – Jan 2023</p>
-    </div>
-    <ul><li><span class="category">Optical manufacturing</span><span>Developed uncertainty quantification methods to predict the optical lens shape. The team used this work to optimise non-isothermal glass moulding for lenses.</span></li><li><span class="category">Model validation</span><span>Published our work on predicting lens geometry and validating models with limited data at <a href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass">SPIE Optifab 2023</a>.</span></li></ul>
-  </article>
-<article class="job">
-    <div>
-      <h3>University of Siegen</h3>
-      <p class="role">Assistant Researcher</p>
-      <p class="date">Siegen · May 2021 – Oct 2022</p>
-    </div>
-    <ul><li><span class="category">Control systems</span><span>Developed an adaptive system identification method using regularised finite impulse response models to estimate the dynamics of mechanical systems for control.</span></li></ul>
-  </article></div>
-      </section>
-    </div>
-    <section id="examples" tabindex="0" aria-roledescription="carousel" aria-label="Industry use cases" aria-describedby="swipe-hint">
+    <div class="catalogue"><details class="work-topic" name="experience" id="work-industry">
+      <summary data-topic="industry">
+        <span class="topic-art"><img data-art="work-industry.svg" width="480" height="240" alt=""></span>
+        <span class="topic-intro"><strong>Industrial AI</strong><span>AI intelligence layer for optimized battery manufacturing and carbon fibre forming</span></span>
+        <span class="expand-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="topic-evidence"><article class="job">
+        <div><h3>Fraunhofer IOSB</h3><p class="role">Machine Learning Research Scientist</p><p class="date">Karlsruhe · Feb 2023 – present</p></div>
+        <ul><li><span class="category">Industrial ML</span><span>Developed and deployed ML software for battery manufacturing for a German OEM. Process engineers used it to plan new experiments. Directly helped in ramp-up time for the process.</span></li><li><span class="category">Design optimisation</span><span>Co-developed AI methods for optimising gripper parameters with process engineers and materials scientists at KIT and Fraunhofer as part of the DFG-funded <a href="https://mature-ai.de/" data-action="view_mature_ai">MATURE.AI</a> project.</span></li></ul>
+      </article><article class="job">
+        <div><h3>Fraunhofer IPT</h3><p class="role">Assistant Researcher</p><p class="date">Aachen · Jan 2022 – Jan 2023</p></div>
+        <ul><li><span class="category">Optical manufacturing</span><span>Developed uncertainty quantification methods to predict the optical lens shape. The team used this work to optimise non-isothermal glass moulding for lenses.</span></li></ul>
+      </article></div>
+    </details>
+<details class="work-topic" name="experience" id="work-research">
+      <summary data-topic="research">
+        <span class="topic-art"><img data-art="work-research.svg" width="480" height="240" alt=""></span>
+        <span class="topic-intro"><strong>ML research</strong><span>Foundation models for manufacturing</span></span>
+        <span class="expand-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="topic-evidence"><article class="job">
+        <div><h3>Fraunhofer IOSB</h3><p class="role">Machine Learning Research Scientist</p><p class="date">Karlsruhe · Feb 2023 – present</p></div>
+        <ul><li><span class="category">Probabilistic ML</span><span>Built an ML library that combines probabilistic graphical models such as <a href="https://openreview.net/forum?id=4yOonIO4QD" data-action="view_paper" data-paper="missing-measurements">POGPN</a> with foundation models to quantify uncertainty in engineering processes.</span></li><li><span class="category">Publications</span><span>Published research on high-dimensional optimisation at <a href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_paper" data-paper="fitr">NeurIPS 2026</a> and on composite thermoforming in <a href="https://doi.org/10.1016/j.compositesa.2026.109851" data-action="view_paper" data-paper="carbon-fiber">Composites Part A</a>.</span></li></ul>
+      </article><article class="job">
+        <div><h3>Fraunhofer IPT</h3><p class="role">Assistant Researcher</p><p class="date">Aachen · Jan 2022 – Jan 2023</p></div>
+        <ul><li><span class="category">Model validation</span><span>Published our work on predicting lens geometry and validating models with limited data at <a href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass">SPIE Optifab 2023</a>.</span></li></ul>
+      </article></div>
+    </details>
+<details class="work-topic" name="experience" id="work-software">
+      <summary data-topic="software">
+        <span class="topic-art"><img data-art="work-software.svg" width="480" height="240" alt=""></span>
+        <span class="topic-intro"><strong>Software & systems</strong><span>Agentic AI and new GPU based solver for faster optimization.</span></span>
+        <span class="expand-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="topic-evidence"><article class="job">
+        <div><h3>Fraunhofer IOSB</h3><p class="role">Machine Learning Research Scientist</p><p class="date">Karlsruhe · Feb 2023 – present</p></div>
+        <ul><li><span class="category">Agentic AI</span><span>Co-developed an agentic harness for a locally deployed LLM to support business development for the project acquisition team.</span></li><li><span class="category">GPU computing</span><span>Developed <a href="https://arxiv.org/abs/2612.15950" data-action="view_paper" data-paper="boing">BOING</a>, a GPU-based solver for high-dimensional experiment selection in BoTorch (over 100× speedup versus L-BFGS on selected benchmarks).</span></li></ul>
+      </article><article class="job">
+        <div><h3>University of Siegen</h3><p class="role">Assistant Researcher</p><p class="date">Siegen · May 2021 – Oct 2022</p></div>
+        <ul><li><span class="category">Control systems</span><span>Developed an adaptive system identification method using regularised finite impulse response models to estimate the dynamics of mechanical systems for control.</span></li></ul>
+      </article></div>
+    </details></div>
+  </section>
+  <section id="examples" tabindex="0" aria-roledescription="carousel" aria-label="Industry use cases" aria-describedby="swipe-hint">
     <span id="swipe-hint" class="sr-only">Swipe, drag, or use the left and right arrow keys to change use cases.</span>
     <span class="sr-only" data-live-slide aria-live="polite" aria-atomic="true"></span>
     <div class="wrap case-pager" role="group" aria-label="Change industry use case" hidden>
@@ -339,7 +276,7 @@
     </div>
     <section class="lab wrap" id="carbon-fiber" role="group" aria-roledescription="slide" aria-label="Carbon fibre" data-name="Carbon fibre" >
     <div class="case-heading">
-      <p class="case-title"><span>Industry use case:</span> Carbon-fibre forming</p>
+      <p class="case-title"><span>Industrial AI:</span> Carbon-fibre forming</p>
       <div class="case-position" aria-hidden="true">
         <span class="gesture-hint">Swipe<span> or drag</span> here</span>
         <span class="case-count">1 / 3</span>
@@ -351,18 +288,22 @@
         <p class="case-goal"><strong>Goal</strong> Adjust gripper position and force to reduce wrinkles.</p>
       </div>
       <figure class="scene">
-        <div class="drawing"><canvas id="sheet" width="1040" height="688" role="img" aria-label="Grips hold the edges of a woven carbon-fibre sheet. Bright ridges show where the sheet wrinkles. Use the numbered buttons to select a gripper."></canvas><div data-role="comparison" hidden>
+        <div class="drawing-space"><div class="drawing"><canvas id="sheet" width="1040" height="688" role="img" aria-label="Grips hold the edges of a woven carbon-fibre sheet. Bright ridges show where the sheet wrinkles. Use the numbered buttons to select a gripper."></canvas><div data-role="comparison" hidden>
     <canvas data-role="before" width="1" height="1" aria-hidden="true"></canvas>
     <span class="split-label before-label">Before</span>
     <span class="split-label after-label">After</span>
     <span class="divider" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" data-role="split"
       aria-label="Drag to compare the original with the best result">
-  </div></div>
+  </div></div></div>
         <figcaption>
           <span class="key"><span data-role="result" id="result" aria-live="polite">Deep folds along the back edge</span></span>
           <span class="caption">Illustrative sheet</span>
         </figcaption>
+        <div class="trial-display" hidden>
+          <p data-role="progress" aria-live="polite">Testing gripper positions and forces…</p>
+          <progress value="0" max="1" aria-label="Search progress"></progress>
+        </div>
       </figure>
       <div class="controls">
         <div class="grip-row">
@@ -375,23 +316,22 @@
     <input type="range" id="pull" min="0" max="100" value="12">
   </label>
         <div class="choices">
-          <button type="button" class="primary" data-role="search">Try my approach</button>
+          <button type="button" class="primary" data-role="search">Try my method</button>
           <button type="button"  data-role="suggest" id="suggest">Try even spacing</button>
         <button type="button" data-role="reset" id="reset"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>Reset</button></div>
-        <div class="trial-display" hidden>
-          <p data-role="progress" aria-live="polite">Testing gripper positions and forces…</p>
-          <progress value="0" max="1" aria-label="Search progress"></progress>
-        </div>
       </div>
     </div>
     <div class="evidence">
-      <p class="case-impact"><strong>Impact</strong> I worked with materials scientists and mechanical engineers to optimise gripper placement and force. The optimized tooling reduced wrinkles in carbon fibre forming.</p>
+      <details class="impact-note" open>
+        <summary>Impact</summary>
+        <p class="case-impact"><strong>Impact</strong> <span>I worked with materials scientists and mechanical engineers to optimise gripper placement and force. The optimized tooling reduced wrinkles in carbon fibre forming.</span></p>
+      </details>
       <a class="case-link" href="https://doi.org/10.1016/j.compositesa.2026.109851" data-action="view_paper" data-paper="carbon-fiber" aria-label="Read the Carbon fibre paper">Read the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
     </div>
   </section>
 <section class="lab wrap" id="optical-glass" role="group" aria-roledescription="slide" aria-label="Glass" data-name="Glass" data-renderer="./assets/glass.js">
     <div class="case-heading">
-      <p class="case-title"><span>Industry use case:</span> Precision glass moulding</p>
+      <p class="case-title"><span>Industrial AI:</span> Precision glass moulding</p>
       <div class="case-position" aria-hidden="true">
         <span class="gesture-hint">Swipe<span> or drag</span> here</span>
         <span class="case-count">2 / 3</span>
@@ -403,18 +343,22 @@
         <p class="case-goal"><strong>Goal</strong> Close the gap between the lens and the desired shape.</p>
       </div>
       <figure class="scene">
-        <div class="drawing"><canvas id="lens" width="1040" height="688" role="img" aria-label="A glass lens seen from the side. The dashed outline marks the target shape. The solid profile changes as you move the sliders."></canvas><div data-role="comparison" hidden>
+        <div class="drawing-space"><div class="drawing"><canvas id="lens" width="1040" height="688" role="img" aria-label="A glass lens seen from the side. The dashed outline marks the target shape. The solid profile changes as you move the sliders."></canvas><div data-role="comparison" hidden>
     <canvas data-role="before" width="1" height="1" aria-hidden="true"></canvas>
     <span class="split-label before-label">Before</span>
     <span class="split-label after-label">After</span>
     <span class="divider" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" data-role="split"
       aria-label="Drag to compare the original with the best result">
-  </div></div>
+  </div></div></div>
         <figcaption>
           <span class="key"><span data-role="result" id="optical-glass-result" aria-live="polite">Extend the heating time to narrow the gap</span></span>
           <span class="caption"><span class="dash-key"></span> Target · Illustration</span>
         </figcaption>
+        <div class="trial-display" hidden>
+          <p data-role="progress" aria-live="polite">Testing moulding settings…</p>
+          <progress value="0" max="1" aria-label="Search progress"></progress>
+        </div>
       </figure>
       <div class="controls">
         <label class="slider" for="heat"><span>Heat</span>
@@ -425,23 +369,22 @@
     <input type="range" id="press" min="0" max="100" value="35">
   </label>
         <div class="choices">
-          <button type="button" class="primary" data-role="search">Find a better fit</button>
+          <button type="button" class="primary" data-role="search">Try my method</button>
           <button type="button"  data-role="suggest" id="optical-glass-suggest">Show example</button>
         <button type="button" data-role="reset" id="optical-glass-reset"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>Reset</button></div>
-        <div class="trial-display" hidden>
-          <p data-role="progress" aria-live="polite">Testing moulding settings…</p>
-          <progress value="0" max="1" aria-label="Search progress"></progress>
-        </div>
       </div>
     </div>
     <div class="evidence">
-      <p class="case-impact"><strong>Impact</strong> Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.</p>
+      <details class="impact-note" open>
+        <summary>Impact</summary>
+        <p class="case-impact"><strong>Impact</strong> <span>Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.</span></p>
+      </details>
       <a class="case-link" href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass" aria-label="Read the Glass paper">Read the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
     </div>
   </section>
 <section class="lab wrap" id="bioethanol" role="group" aria-roledescription="slide" aria-label="Bioethanol" data-name="Bioethanol" data-renderer="./assets/bioethanol.js">
     <div class="case-heading">
-      <p class="case-title"><span>Industry use case:</span> Bioethanol production simulation</p>
+      <p class="case-title"><span>Industrial AI:</span> Bioethanol production simulation</p>
       <div class="case-position" aria-hidden="true">
         <span class="gesture-hint">Swipe<span> or drag</span> here</span>
         <span class="case-count">3 / 3</span>
@@ -453,11 +396,12 @@
         <p class="case-goal"><strong>Goal</strong> Start with Stage 1 and bring all three signals into the green band.</p>
       </div>
       <figure class="scene">
-        <div class="drawing"><canvas id="vessels" width="1040" height="688" role="img" aria-label="Three linked signals. At the start, Stage 1 is low, Stage 2 is high and Stage 3 is low."></canvas></div>
+        <div class="drawing-space"><div class="drawing"><canvas id="vessels" width="1040" height="688" role="img" aria-label="Three linked signals. At the start, Stage 1 is low, Stage 2 is high and Stage 3 is low."></canvas></div></div>
         <figcaption>
           <span class="key"><span data-role="result" id="bioethanol-result" aria-live="polite">0 of 3 stable</span></span>
           <span class="caption">Illustrative signals</span>
         </figcaption>
+
       </figure>
       <div class="controls">
         <label class="slider" for="stage-1"><span>Stage 1</span>
@@ -469,54 +413,34 @@
   </label>
         <div class="choices">
 
-          <button type="button" class="primary" data-role="suggest" id="bioethanol-suggest">Show me</button>
+          <button type="button" class="primary" data-role="suggest" id="bioethanol-suggest">Try my method</button>
         <button type="button" data-role="reset" id="bioethanol-reset"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>Reset</button></div>
-
       </div>
     </div>
     <div class="evidence">
-      <p class="case-impact"><strong>Impact</strong> Developed a causal model for optimization of a multi-stage bioethanol process simulation. Achieved 2x faster optimization than previous methods.</p>
+      <details class="impact-note" open>
+        <summary>Impact</summary>
+        <p class="case-impact"><strong>Impact</strong> <span>Developed a causal model for optimization of a multi-stage bioethanol process simulation. Achieved 2x faster optimization than previous methods.</span></p>
+      </details>
       <a class="case-link" href="https://doi.org/10.1016/j.procir.2026.03.201" data-action="view_paper" data-paper="bioethanol" aria-label="Read the Bioethanol paper">Read the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
     </div>
   </section>
   </section>
-  <article class="wrap resume embedded" data-print-title="Saksham-Kiroriwal-Resume">
-    <div class="cv-page">
-
-      <section class="cv-skills">
-        <h3>Skills &amp; software</h3>
-        <dl class="skills"><div><dt>Optimisation</dt><dd>Bayesian optimisation, active learning, design of experiments, surrogate models, optimisation under physical constraints</dd></div>
-<div><dt>Probabilistic methods</dt><dd>Gaussian processes, graphical and causal models, uncertainty quantification, variational inference</dd></div>
-<div><dt>Data validation</dt><dd>Time series, feature extraction, regression, cross-validation, confidence intervals</dd></div>
-<div><dt>ML &amp; scientific computing</dt><dd>Python, PyTorch, BoTorch, GPyTorch, scikit-learn, TabPFN, MATLAB, C/C++, CUDA</dd></div>
-<div><dt>Software engineering</dt><dd>Git, CI/CD, Linux, Bash, FastAPI</dd></div>
-<div><dt>MLOps &amp; deployment</dt><dd>MLflow for experiment tracking, DVC for data versioning, Docker, AWS</dd></div>
-<div><dt>Generative AI</dt><dd>Flow matching, diffusion methods, LLM agents, retrieval-augmented generation (RAG), embeddings, FastMCP and LangSmith. Familiarity with LLM post-training using GRPO and Hugging Face TRL.</dd></div></dl>
-      </section>
-    </div>
-    <div class="cv-page">
-
-      <section id="projects">
-      <section class="cv-selected">
-        <h3>Selected projects</h3>
-        <div class="cv-records">
-          <div class="cv-record">
-            <h4>Flow matching-based sampling method for uncertainty quantification</h4>
-            <p>Investigated <a href="https://arxiv.org/abs/2603.00530">bridge-matching samplers</a> as substitute for traditional variational inference for POGPN and latent space represenation</p>
-          </div>
-          <div class="cv-record">
-            <h4>Verifiable-reward post-training for temporal reasoning</h4>
-            <p>Evaluate OpenTSLM on synthetic temporal questions. Compare supervised fine-tuning and GRPO on a small text-only language model using Hugging Face TRL and verifiable rewards.</p>
-          </div>
-          <div class="cv-record">
-            <h4>Inductor design under thermal limits</h4>
-            <p>Built a Bayesian optimisation workflow to compare inductor size and power loss under thermal constraints. Connected Python and BoTorch to the MATLAB models in ETH Zurich’s <a href="https://ai-mag.github.io/">AI-mag benchmark</a>.</p>
-          </div>
-        </div>
-      </section>
-      <details class="project-group">
-          <summary>Engineering projects <span>Robotics, electronics and research software</span></summary>
-          <div class="projects"><a href="https://ai-mag.github.io/" data-action="view_project" data-project="ai-mag">
+  <section class="wrap section" id="projects">
+    <div class="section-title"><h2>Selected projects</h2></div>
+    <details class="project-item">
+      <summary><span>Generative AI</span><strong>Flow matching-based sampling method for uncertainty quantification</strong><span class="expand-icon" aria-hidden="true"></span></summary>
+      <p>Investigated <a href="https://arxiv.org/abs/2603.00530">bridge-matching samplers</a> as substitute for traditional variational inference for POGPN and latent space represenation</p>
+    </details><details class="project-item">
+      <summary><span>Language models</span><strong>Verifiable-reward post-training for temporal reasoning</strong><span class="expand-icon" aria-hidden="true"></span></summary>
+      <p>Evaluate OpenTSLM on synthetic temporal questions. Compare supervised fine-tuning and GRPO on a small text-only language model using Hugging Face TRL and verifiable rewards.</p>
+    </details><details class="project-item">
+      <summary><span>Power electronics</span><strong>Inductor design under thermal limits</strong><span class="expand-icon" aria-hidden="true"></span></summary>
+      <p>Built a Bayesian optimisation workflow to compare inductor size and power loss under thermal constraints. Connected Python and BoTorch to the MATLAB models in ETH Zurich’s <a href="https://ai-mag.github.io/">AI-mag benchmark</a>.</p>
+    </details>
+    <details class="project-group">
+      <summary>Engineering projects <span>Robotics, electronics and research software</span></summary>
+      <div class="projects"><a href="https://ai-mag.github.io/" data-action="view_project" data-project="ai-mag">
       <span class="byline">Power electronics · MATLAB <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
       <h3>Comparing inductor designs</h3>
       <p>Optimization of inductor size and power loss under thermal limits using ETH Zurich’s AI-mag models.</p>
@@ -546,31 +470,7 @@
       <h3>FITR research software</h3>
       <p>Implemented FITR in Python and benchmarked it on high-dimensional Bayesian optimisation problems.</p>
     </a></div>
-        </details></section>
-      <section class="cv-education">
-        <h3>Education</h3>
-        <div class="cv-records">
-          <div class="cv-record">
-            <h4>Karlsruhe Institute of Technology (KIT)</h4>
-            <p class="role">PhD candidate in Machine Learning</p>
-            <p class="role">Assistant Lecturer for Optimization Methods for Engineering</p>
-            <p class="date">Karlsruhe, Germany · Feb 2023 – present (expected 2027)</p>
-          </div>
-          <div class="cv-record">
-            <h4>University of Siegen</h4>
-            <p class="role">M.Sc. Mechatronics</p>
-            <p class="date">Siegen, Germany · Oct 2019 – Oct 2022</p>
-          </div>
-          <div class="cv-record">
-            <h4>Birla Institute of Technology and Science, Pilani (BITS Pilani)</h4>
-            <p class="role">B.Tech. Marine Engineering</p>
-            <p class="date">Pilani, India · Aug 2014 – Aug 2018</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </article>
+    </details>
   </section>
   <section class="wrap section highlights" id="research">
     <div class="section-title"><h2>Research in practice</h2></div>
@@ -621,22 +521,43 @@
     </div>
   </div></div>
   </div>
-      <ul class="reading-list"><li><a class="story-row" href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_paper" data-paper="fitr"><span class="byline">NeurIPS · 2026</span>
+      <div class="catalogue research-catalogue"><details class="work-topic" name="research" id="research-optimization">
+      <summary>
+        <span class="topic-intro"><strong>Optimization methods</strong><span>How do we scale them to high dimensions?</span></span>
+        <span class="keywords">GPU solvers · Information geometry · Bayesian optimization</span>
+        <span class="expand-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="topic-evidence"><ul class="reading-list"><li><a class="story-row" href="https://sam4896.github.io/bo_information_geometry_page/" data-action="view_paper" data-paper="fitr"><span class="byline">NeurIPS · 2026</span>
       <span>Theory behind scaling Bayesian optimization to high dimensions?</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li>
 <li><a class="story-row" href="https://arxiv.org/abs/2612.15950" data-action="view_paper" data-paper="boing"><span class="byline">Preprint · 2026</span>
-      <span>Making high dimensional optimization computationally feasible.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li>
-<li><a class="story-row" href="https://doi.org/10.1016/j.compositesa.2026.109851" data-action="view_paper" data-paper="carbon-fiber"><span class="byline">Composites Part A · 2026</span>
+      <span>Making high dimensional optimization computationally feasible.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li></ul></div>
+    </details>
+<details class="work-topic" name="research" id="research-applications">
+      <summary>
+        <span class="topic-intro"><strong>Manufacturing optimization</strong><span>Using AI to improve production processes.</span></span>
+        <span class="keywords">Causality · Process design · Gaussian processes</span>
+        <span class="expand-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="topic-evidence"><ul class="reading-list"><li><a class="story-row" href="https://doi.org/10.1016/j.compositesa.2026.109851" data-action="view_paper" data-paper="carbon-fiber"><span class="byline">Composites Part A · 2026</span>
       <span>Reducing wrinkles in carbon-fibre forming.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li>
-<li><div class="story-row"><span class="byline">Preprint · 2026</span>
-      <span>Evaluating network of foundation models for manufacturing process optimization.</span></div></li>
 <li><a class="story-row" href="https://doi.org/10.1016/j.procir.2026.03.201" data-action="view_paper" data-paper="bioethanol"><span class="byline">Procedia CIRP · 2026</span>
       <span>Faster process optimization using causal knowledge of the process.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li>
+<li><a class="story-row" href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass"><span class="byline">SPIE Optifab · 2023</span>
+      <span>Predicting lens shape to plan better glass moulding experiments.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li></ul></div>
+    </details>
+<details class="work-topic" name="research" id="research-prediction">
+      <summary>
+        <span class="topic-intro"><strong>Predictive models</strong><span>State-of-the-art prediction models.</span></span>
+        <span class="keywords">Foundation models · Probabilistic networks · Uncertainty</span>
+        <span class="expand-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="topic-evidence"><ul class="reading-list"><li><div class="story-row"><span class="byline">Preprint · 2026</span>
+      <span>Evaluating network of foundation models for manufacturing process optimization.</span></div></li>
 <li><a class="story-row" href="https://openreview.net/forum?id=4yOonIO4QD" data-action="view_paper" data-paper="missing-measurements"><span class="byline">NeurIPS workshop · 2025</span>
       <span>Uncertainty quantification for complex manufacturing processes.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li>
 <li><a class="story-row" href="https://doi.org/10.1109/INDIN58382.2024.10774428" data-action="view_paper" data-paper="quality-prediction"><span class="byline"><strong class="paper-award" title="Best Student Paper Award, AI for Industry track">Best paper</strong> IEEE INDIN · 2024</span>
-      <span>Predicting product quality using causal structure of the process.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li>
-<li><a class="story-row" href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass"><span class="byline">SPIE Optifab · 2023</span>
-      <span>Predicting lens shape to plan better glass moulding experiments.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li></ul>
+      <span>Predicting product quality using causal structure of the process.</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li></ul></div>
+    </details></div>
     </div>
   </section>
   <section class="wrap section notebook" id="updates">

@@ -78,9 +78,10 @@
       announcement.textContent = visible.dataset.name + ', ' + (activeIndex + 1) + ' of ' + slides.length;
     }
     if (direction) {
-      // A phone user may be swiping from the controls, well below the question.
-      // Only realign when the incoming title would otherwise be off screen.
-      if (visible.querySelector('.case-title').getBoundingClientRect().top < 0) {
+      // Align both borders when a switch starts from a partially visible example.
+      const bounds = carousel.getBoundingClientRect();
+      const header = document.querySelector('.home-navigation')?.getBoundingClientRect().bottom || 0;
+      if (bounds.top < header - 1 || bounds.bottom > innerHeight + 1) {
         carousel.scrollIntoView({block:'start', behavior:'instant'});
       }
       settleSlide(visible, direction * 34, 0.88);

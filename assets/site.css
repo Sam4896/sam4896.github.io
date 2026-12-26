@@ -42,7 +42,6 @@ em { color:var(--lime); font-style:normal }
 a:hover .arrow { transform:translate(2px,-2px) }
 .mast, .identity, .actions, nav, nav a, .outline, .primary, .actions a, .evidence-link,
 .choices, .grip-row, .quantity, #grips, [data-role="reset"], figcaption, .key { display:flex; align-items:center }
-.mast { min-height:100px; gap:clamp(20px,4.5vw,76px); justify-content:space-between; border-bottom:1px solid var(--line) }
 .identity { gap:14px; margin-right:auto }
 .identity strong { display:block; font-size:1.28rem; font-weight:650; letter-spacing:-.045em; line-height:1.2 }
 .identity small { display:block; font-size:.86rem; color:var(--subtle); margin-top:2px }
@@ -54,11 +53,25 @@ nav a, .actions a { min-height:44px; gap:.45rem }
 .primary { color:#14180e; background:var(--lime); transition:background .15s,transform .15s }
 .primary:hover { color:#0d110a; background:#e2ff86; transform:translateY(-1px) }
 .primary:active { transform:translateY(1px) }
-.workbench { display:grid; grid-template-columns:minmax(0, .86fr) minmax(0,1.22fr); column-gap:var(--gap); grid-template-areas:"question scene" "controls scene"; align-items:center; padding:clamp(24px,3.5vw,54px) 0 clamp(34px,4vw,70px) }
+.lab {
+  /* The two borders should frame the complete task below the pinned menu.
+     Natural row minima allow extra height for zoom and deliberate expansion. */
+  display:grid; grid-template-rows:auto minmax(min-content,1fr) auto;
+  min-height:min(56rem,calc(100svh - var(--header-height,86px) - 6px));
+  --case-inset:clamp(12px,3.8svh,46px);
+}
+.workbench { display:grid; grid-template-columns:minmax(0, .86fr) minmax(0,1.22fr); column-gap:var(--gap); grid-template-areas:"question scene" "controls scene"; align-items:center; padding:clamp(12px,2.4svh,30px) 0; min-height:0 }
 .question { grid-area:question; align-self:end }
 .question p { color:var(--text); font-size:clamp(1rem,1.24vw,1.15rem); margin-top:16px; letter-spacing:-.015em; line-height:1.42; text-wrap:pretty }
 .controls { grid-area:controls; align-self:start; margin-top:clamp(24px,2.3vw,36px); max-width:510px }
-.scene { grid-area:scene; position:relative }
+.scene {
+  grid-area:scene; position:relative; align-self:stretch;
+  display:grid; grid-template-rows:1fr auto; width:min(100%,575px); margin-inline:auto;
+}
+/* Fit the canvas into the remaining row without distorting its physical aspect ratio. */
+.drawing-space { container-type:size; min-height:140px; display:grid; grid-template-columns:100%; place-items:center }
+.drawing-space .drawing { width:min(100%,151.16cqh); aspect-ratio:65/43 }
+.scene:has(.trial-display:not([hidden])) figcaption { display:none }
 .drawing { position:relative; isolation:isolate; display:grid; place-items:center }
 .drawing:before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(closest-side,#38403c80,transparent) }
 .drawing canvas, .drawing>svg { width:100%; height:auto; aspect-ratio:65/43 }
@@ -92,9 +105,16 @@ input[type=range]::-moz-range-thumb { width:18px; height:18px; background:var(--
 .choices .primary::before { content:""; position:absolute; inset:-4px 0 }
 [data-role="reset"] { gap:7px; color:var(--subtle); min-height:44px }
 [data-role="reset"]:hover { color:var(--text) }
-.evidence { display:flex; align-items:center; flex-wrap:wrap; gap:4px 24px; border-top:1px solid var(--line); padding:22px 0 clamp(34px,4vw,62px) }
+.evidence { display:flex; align-items:center; gap:20px; border-top:1px solid var(--line); padding:clamp(12px,2.6svh,30px) 0 }
+.impact-note { flex:1 }
+.impact-note summary { display:none }
+.impact-note.compact summary { display:flex; gap:8px; align-items:center; height:44px; padding:0; color:var(--impact-accent) }
+.impact-note.compact summary::after { content:"+" }
+.impact-note.compact[open] summary::after { content:"−" }
+.impact-note.compact strong { display:none }
+.impact-note.compact[open] p { padding-bottom:12px }
 /* Give the longest impact two lines before sharing its row with the case study link. */
-.evidence p { color:var(--text); flex:1 1 86ch; font-size:clamp(1rem,1.23vw,1.17rem); line-height:1.55; text-wrap:balance }
+.evidence p { color:var(--text); font-size:clamp(1rem,1.23vw,1.17rem); line-height:1.48; text-wrap:pretty }
 .evidence-link { color:var(--lime); gap:12px; white-space:nowrap; flex-shrink:0; min-height:44px; font-weight:550 }
 .evidence-link:hover { text-decoration:underline; text-underline-offset:5px }
 .section,footer { padding:clamp(52px,6.6vw,110px) 0 }
@@ -110,7 +130,6 @@ footer .label { color:var(--lime) }
   .control-name { display:none }
 }
 @media (max-width:1030px) {
-  .mast { gap:22px; min-height:86px }
   .workbench { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) }
   .grip-row { gap:6px; flex-wrap:wrap }
   #grips,.quantity { gap:3px }
@@ -122,29 +141,32 @@ footer .label { color:var(--lime) }
 }
 @media (max-width:860px) {
   .wrap { width:min(91%,690px) }
-  .mast { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:16px 0 6px }
-  .mast nav { grid-row:2; grid-column:1/-1; justify-content:center; gap:32px }
-  .workbench { grid-template-areas:"question" "scene" "controls"; grid-template-columns:100%; padding:24px 0 34px; row-gap:18px }
+  .workbench { grid-template-areas:"question" "scene" "controls"; grid-template-columns:100%; grid-template-rows:auto 1fr auto; padding:12px 0; row-gap:8px }
+  .lab,#examples { --case-inset:clamp(10px,2.25svh,23px) }
+  .lab .evidence { gap:8px; padding:8px 0 }
+  .lab .evidence p { font-size:.92rem; line-height:1.36 }
+  .lab .case-link { font-size:.89rem }
   .controls { width:100%; margin-top:0; max-width:none }
   .control-name { display:block }
   .question :is(h1,h2) { font-size:clamp(2rem,6.2vw,3.25rem) }
   .question p { margin-top:9px }
-  .scene { width:min(100%,580px); margin-inline:auto }
   .drawing canvas, .drawing>svg { max-width:100% }
   .choices { margin-top:15px }
   .caption { max-width:none }
 }
 @media (max-width:600px) {
-  .mast { padding:14px 0 10px; grid-template-columns: 1fr auto; gap:9px 5px }
-  .mast nav { display:flex; gap:0; justify-content:space-between; font-size:clamp(.79rem,3.55vw,.93rem) }
-  .mast .actions { gap:14px; font-size:.85rem }
-  .mast .actions a { gap:3px }
-  .mast .outline { padding:0; font-size:inherit; border:0; color:var(--lime) }
   .identity { gap:7px }
   .identity img { width:29px; height:34px }
   .identity strong { font-size:1.02rem }
   .identity small { font-size:.72rem }
-  .workbench { padding-top:21px; row-gap:12px }
+  .workbench { padding:10px 0; row-gap:6px }
+  .case-impact { gap:8px }
+  .evidence:has(.impact-note:not(.compact)) { display:block; position:relative }
+  .impact-note:not(.compact) .case-impact { display:grid; grid-template-rows:40px auto; gap:0 }
+  .impact-note:not(.compact) strong { justify-self:start }
+  .impact-note:not(.compact) + .case-link { position:absolute; top:0; right:0; min-height:40px }
+  .lab .evidence { padding:0 0 6px }
+  .lab .case-link { font-size:.84rem }
   .control-name { display:none }
   .question :is(h1,h2) { font-size:clamp(1.85rem,8vw,2.6rem) }
   .question p { font-size:.94rem }
@@ -157,24 +179,18 @@ footer .label { color:var(--lime) }
   .caption,figcaption { font-size:.76rem }
   .caption { max-width:60%; text-wrap:balance }
   figcaption { margin-top:0; margin-bottom:6px }
-  .evidence { padding-top:24px }
-  .evidence p { font-size:.96rem }
 }
 @media(max-width:370px) {
   .grip-row { gap:3px }
   #grips,.quantity { gap:2px }
   .grip-row button { width:10vw }
   .identity small { font-size:.68rem }
-  .mast .actions { gap:10px }
-  .mast .actions a { font-size:.78rem }
-  .mast { min-height:72px }
 }
 /* Appearance follows an explicit choice on every page, including local files. */
 #theme { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; flex:none }
 #theme:hover { background:#7b887c22 }
 .moon, [data-theme="light"] .sun { display:none }
 [data-theme="light"] .moon { display:block }
-.workbench { padding-block:clamp(22px,2.25vw,42px) clamp(28px,3vw,54px) }
 footer { padding-bottom:30px }
 [data-theme="light"] {
   color-scheme:light;
@@ -198,24 +214,13 @@ footer { padding-bottom:30px }
 [data-theme="light"] #lens, [data-theme="light"] #vessels { background:#161b19; border-radius:14px }
 [data-theme="light"] :focus-visible { outline-color:#0358b5 }
 [data-theme="light"] input[type=range]::-webkit-slider-thumb { border-color:#fff }
-@media(max-width:1020px) {
-  .mast .actions { gap:15px }
-}
-@media(max-width:860px) {
-  .workbench { padding-top:20px }
-}
 @media(max-width:600px) {
-  .workbench { padding-top:15px; row-gap:8px }
-  .mast .actions { gap:10px }
-  .mast .actions a .arrow { display:none }
   #theme { border:0; width:35px; margin-right:-4px }
-  .mast { min-height:70px; padding-block:9px }
   .identity span { line-height:1 }
   .controls .slider { min-height:44px }
   .identity img { width:32px; height:32px }
 }
 @media(max-width:399px) {
-  .mast .actions { gap:8px; font-size:.8rem }
   .identity strong { font-size:.94rem }
   .identity small { font-size:.68rem }
   .identity img { display:block; width:29px }
@@ -223,13 +228,9 @@ footer { padding-bottom:30px }
 @media(max-width:355px) {
   #theme { width:30px }
   .identity small { font-size:.64rem }
-  .mast .actions { gap:7px }
-  .mast .actions a { font-size:.76rem }
   .caption,figcaption { font-size:.71rem }
 }
 /* Story pages share the site's typography and keep a comfortable reading measure. */
-.work-section { color:var(--ink); background:var(--paper); --lime:#3d5905; --subtle:#48534c; --line:#21342131; --text:var(--ink) }
-[data-theme=light] .work-section { background:#e9efdc }
 .section-title,.story-row,.byline,.resume-heading,.resume-links,.resources a { display:flex; align-items:center; justify-content:space-between; gap:18px }
 .section-title { margin-bottom:clamp(22px,3vw,44px); flex-wrap:wrap }
 .byline,.credit,.date,.back { color:var(--subtle); font-size:.94rem }
@@ -238,48 +239,11 @@ footer { padding-bottom:30px }
 .story-row .byline { letter-spacing:0; line-height:1.45; justify-content:flex-start; flex-wrap:wrap; gap:4px 9px }
 .paper-award { padding:2px 8px; border-radius:5px; background:#ff515126; color:#ff9898; font-size:.88em; white-space:nowrap }
 [data-theme=light] .paper-award { background:#ffe2e2; color:#ab1820 }
-.archive .reading-list { margin-top:52px }
-.archive .evidence-link { margin-top:28px }
-.reading,.resume { padding-block:clamp(28px,4vw,60px) clamp(60px,8vw,130px); max-width:1170px }
-.back { display:inline-flex; min-height:44px; align-items:center }
-.article-heading { margin-top:clamp(32px,4.6vw,72px); max-width:1020px }
-.article-heading h1 { margin-top:18px; max-width:25ch }
-.standfirst,.section h1+.standfirst { font-size:clamp(1.2rem,1.8vw,1.8rem); margin-top:24px; color:var(--subtle); max-width:60ch; letter-spacing:-.018em; line-height:1.45 }
-.prose { max-width:66ch; font-size:clamp(1.05rem,1.28vw,1.25rem); line-height:1.7 }
-.prose p+p { margin-top:1em }
-.prose h2 { font-size:clamp(1.6rem,2.1vw,2.15rem); letter-spacing:-.032em; margin-bottom:.55em }
-.prose h2:not(:first-child) { margin-top:1.8em }
-.resources { align-self:start }
-.resources a:not(.primary) { border-top:1px solid var(--line); padding-block:16px; font-size:1.02rem; line-height:1.4 }
-.resources a:not(.primary) .arrow { color:var(--lime) }
-.resume-heading { flex-wrap:wrap }
-.resume-heading .cv-title { margin-top:18px }
-.resume-heading .standfirst { margin-top:12px }
-.resume-links { flex-wrap:wrap; justify-content:start; margin:24px 0 36px }
-.resume-links a { display:inline-flex; gap:6px; align-items:center; min-height:44px }
-.resume a { color:var(--lime); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px }
-.resume section { display:grid; grid-template-columns:minmax(155px,.36fr) 1fr; gap:var(--gap); padding:36px 0; border-top:1px solid var(--line); font-size:1.08rem; line-height:1.6 }
-.resume section > :is(h2,h3) { font-size:1.55rem; letter-spacing:-.03em }
-.resume :is(.job,.cv-record) :is(h3,h4) { font:600 1.25rem/1.35 var(--sans); letter-spacing:-.02em }
-.resume .date { margin-block:3px 12px }
-.resume ul { padding-inline-start:1.1em }
-.resume li+li,.resume section p:not(.date)+p { margin-top:.5em }
-
-@media(max-width:860px) {
-  .resources { margin-top:10px }
-  .resume section { grid-template-columns:100%; gap:20px }
-  .resume-heading .standfirst { margin-top:8px }
-}
 @media(max-width:600px) {
-  .resume-heading .cv-title,.article-heading h1,.archive h1 { font-size:clamp(2rem,8.5vw,2.8rem) }
-  .resume-links { gap:3px 16px; margin-bottom:20px }
   .story-row { grid-template-columns:1fr auto; gap:9px 16px }
   .story-row .byline { grid-column:1/-1 }
   .section-title { gap:6px; margin-bottom:16px }
   .section-title .evidence-link { font-size:.875rem; gap:4px }
-  .archive .reading-list { margin-top:32px }
-  .resume section { padding-block:26px; font-size:1rem }
-  .standfirst,.section h1+.standfirst { font-size:1.2rem }
 }
 /* Direct links and scrolling share one set of laboratory sections. */
 .lab { scroll-margin-top:12px }
@@ -288,8 +252,8 @@ footer { padding-bottom:30px }
 .choices [data-role="suggest"]:not(.primary) { min-height:44px; font-weight:550; letter-spacing:-.02em }
 /* Compare two renderings at the same scale. Only the clip boundary moves
    while the reader drags. Opacity alone would show two overlapping sheets. */
-.trial-display { margin:13px 0 0; font-size:.91rem; line-height:1.4; color:var(--subtle) }
-.trial-display progress { width:100%; height:5px; border:none; display:block; margin-top:8px; accent-color:var(--lime); background:var(--line) }
+.trial-display { margin:5px 0 0; font-size:.86rem; line-height:1.28; color:var(--subtle) }
+.trial-display progress { width:100%; height:4px; border:none; display:block; margin-top:3px; accent-color:var(--lime); background:var(--line) }
 .trial-display progress::-webkit-progress-bar { background:var(--line) }
 .trial-display progress::-webkit-progress-value { background:var(--lime) }
 .drawing.comparing > canvas { clip-path:inset(0 0 0 var(--split)) }
@@ -323,32 +287,22 @@ footer { padding-bottom:30px }
 .projects h3 { font-size:clamp(1.3rem,1.75vw,1.75rem); margin-top:20px; line-height:1.18 }
 .projects p { color:var(--subtle); margin-top:12px }
 .projects .arrow { color:var(--lime) }
-.skills,.skills dd { margin:0 }
-.skills div { display:grid; grid-template-columns:170px 1fr; gap:12px }
-.skills div+div { margin-top:16px }
-.skills dt { font-weight:600 }
-.skills dd { color:var(--subtle) }
 .resume .job ul { padding:0 }
 .resume .job li+li { margin-top:14px }
 .resume .job .date { font-size:.84rem }
 @media (min-width:861px) and (max-width:1070px) {
-  .mast .actions,.mast nav { gap:12px }
-  .mast { gap:16px }
   .lab .choices { gap:6px 28px; font-size:.87rem }
 }
 @media (max-width:860px) {
   .job,.toolkit { grid-template-columns:1fr; gap:22px }
   .projects { grid-template-columns:1fr 1fr }
-  .lab .evidence { padding-bottom:26px }
 }
 @media(max-width:600px) {
   .lab .choices { font-size:.85rem; gap:0 26px }
   .choices [data-role="reset"] { gap:4px }
-  .lab .workbench { padding-bottom:26px }
-  .lab .evidence p { font-size:1rem }
   .job { padding-block:24px; gap:18px }
   .job :is(h3,h4) { margin-bottom:6px }
-  .job li, .skills div { grid-template-columns:1fr; gap:6px; font-size:1rem }
+  .job li { grid-template-columns:1fr; gap:6px; font-size:1rem }
   .category { font-size:.78rem; padding:3px 8px }
   .job .role { font-size:.95rem }
   .projects { grid-template-columns:1fr; gap:16px }
@@ -362,16 +316,6 @@ footer { padding-bottom:30px }
 /* Opening and the manual example carousel */
 /* Two illustrated studies. The static version is the default for print,
    reduced motion and devices without a working animation controller. */
-.opening {
-  --story-ink:#e7f3df; --point-edge:#1d291b; --map:#cef698;
-  display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
-  align-items:center; gap:clamp(20px,3vw,60px); padding:clamp(34px,4vw,70px) clamp(28px,4vw,72px);
-  border-radius:22px; background:linear-gradient(112deg,#202821 25%,#19221c 75%,#243122);
-  color:#f8f8f2; margin-top:12px;
-}
-.opening h1 { font:600 clamp(2.5rem,4.2vw,4.9rem)/1.045 var(--display); letter-spacing:-.052em; text-wrap:balance; max-width:22ch }
-.opening h1 span { color:var(--lime) }
-.opening .slogan { color:#e4e9dc; margin:18px 0; font:italic clamp(1.25rem,1.9vw,1.94rem)/1.3 Georgia,serif; letter-spacing:-.02em; text-wrap:balance }
 .opening .credentials { font-size:.94rem; font-weight:550; letter-spacing:.003em; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; margin-bottom:28px }
 .opening .credentials span { font-weight:400; color:#bec9ba }
 .opening .credentials a { font-weight:600; padding-block:5px; text-decoration:underline; text-decoration-color:#9caa9777; text-underline-offset:4px }
@@ -381,10 +325,6 @@ footer { padding-bottom:30px }
 .hero-buttons a { display:inline-flex; min-height:50px; padding:12px 21px; border-radius:10px; align-items:center; justify-content:space-between; gap:18px; font-size:1rem; line-height:1.25; font-weight:600 }
 .hero-buttons a:last-child { border:1px solid #879488 }
 .hero-buttons a:hover { transform:translateY(-1px) }
-[data-theme=light] .opening { --map:#396128; --point-edge:#eef6e6; --story-ink:#233824; color:#172216; background:linear-gradient(120deg,#edf2e4,#dae7d2) }
-[data-theme=light] .opening .slogan { color:#344927 }
-[data-theme=light] .opening .credentials span { color:#495744 }
-[data-theme=light] .hero-buttons .primary { background:#234321; color:#fff; box-shadow:none }
 
 .paper-reel { position:relative; width:100%; container-type:inline-size; color:var(--story-ink) }
 .reel-stage { display:grid; gap:12px; isolation:isolate }
@@ -403,119 +343,13 @@ footer { padding-bottom:30px }
 .forming-story mark { background-image:linear-gradient(transparent 8%,#99e3d8 8% 94%,transparent 94%) }
 .paper-authors { font-size:clamp(.77rem,3cqw,1rem); line-height:1.35; color:#4c5349; margin-top:2.6cqw; text-wrap:pretty }
 .paper-authors strong { white-space:nowrap; color:#15201a }
-/* One shared clock. The second chapter starts halfway through the cycle.
-   Both drawings become the figure on the page, aligned with its takeaway. */
-.reel-ready .reel-stage { position:relative; display:block; aspect-ratio:1.08; }
-.reel-ready .reel-stage::before {
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:radial-gradient(circle, currentColor .85px, transparent 1px) 50% 50%/17px 17px;
-  opacity:.22; mask-image:radial-gradient(ellipse,#000 22%,transparent 72%)
-}
-.reel-ready .paper-story {
-  --offset:0s; --tilt:-3deg;
-  position:absolute; inset:0; pointer-events:none; animation-name:chapter
-}
-.reel-ready .forming-story { --offset:calc(var(--reel-duration,20s) / -2); --tilt:2.5deg }
-.reel-ready .story-question {
-  position:absolute; inset:5% 2% auto; display:block; text-align:center;
-  font:550 5.2cqw/1.14 var(--display); letter-spacing:-.04em; text-wrap:balance;
-  animation-name:question-fade
-}
-.reel-ready .story-figure {
-  position:absolute; inset:13% 0 1%; display:grid; place-items:center;
-  color:var(--map); z-index:1; animation-name:to-figure
-}
-.story-figure canvas, .story-figure svg { width:100%; height:auto; max-height:100% }
-.reel-ready .search-area { transform-origin:270px 165px; animation-name:narrow-search }
-.reel-ready .chosen-point { transform-origin:358px 125px; animation-name:pick-trial }
-.reel-ready .paper-sheet { position:absolute; inset:5% 5% 10%; animation-name:reveal-study }
-.reel-ready .paper-title { font-size:4.85cqw }
-.reel-ready .forming-story .paper-title { font-size:4.54cqw }
-.reel-ready .paper-title mark { animation-name:underline-finding }
-.reel-ready .paper-authors { font-size:max(12px,3.18cqw) }
-.reel-ready .paper-sheet::after {
-  content:""; position:absolute; inset:auto 4.7cqw 23cqw;
-  border-top:1px solid #233b2330
-}
-.reel-ready .paper-finding {
-  position:absolute; display:block; left:45%; right:5%; top:70%; bottom:2%;
-  align-content:center; font:550 3.65cqw/1.22 var(--sans); letter-spacing:-.02em;
-}
-.reel-ready :is(.paper-story,.story-question,.story-figure,.paper-sheet,.paper-title mark,.search-area,.chosen-point) {
-  animation-duration:var(--reel-duration,20s); animation-delay:var(--offset); animation-iteration-count:infinite;
-  animation-timing-function:cubic-bezier(.36,.03,.19,1); animation-fill-mode:both;
-  animation-play-state:paused
-}
-.reel-running :is(.paper-story,.story-question,.story-figure,.paper-sheet,.paper-title mark,.search-area,.chosen-point) { animation-play-state:running }
-@keyframes chapter {
-  0%,45% { opacity:1 }
-  49%,98% { opacity:0 }
-  100% { opacity:1 }
-}
-@keyframes question-fade {
-  0%,16% { opacity:1; transform:none }
-  20%,94% { opacity:0; transform:translateY(-10px) }
-  95%,100% { opacity:1; transform:none }
-}
-@keyframes narrow-search {
-  0%,2%,95%,100% { transform:none }
-  11%,91% { transform:translate(56px,-27px) rotate(-23deg) scale(.88,.4) }
-}
-@keyframes pick-trial {
-  0%,10%,94%,100% { opacity:0; transform:scale(.62) }
-  13%,89% { opacity:1; transform:scale(1) }
-}
-@keyframes to-figure {
-  0%,16% { transform:none; color:var(--map) }
-  20%,46% { transform:translate(-23%,24%) rotate(var(--tilt)) scale(.37); color:#42662e }
-  51%,90% { transform:translate(-23%,20%) rotate(var(--tilt)) scale(.37); color:#42662e }
-  96%,100% { transform:none; color:var(--map) }
-}
-@keyframes reveal-study {
-  0%,18.7% { transform:translate(3%,9%) rotate(5deg) scale(.89); opacity:0 }
-  23%,45% { transform:translate(0) rotate(var(--tilt)); opacity:1 }
-  50%,90% { transform:translateY(-5%) rotate(var(--tilt)); opacity:0 }
-  96%,100% { transform:translate(3%,9%) rotate(5deg) scale(.89); opacity:0 }
-}
-@keyframes underline-finding {
-  0%,23%,95%,100% { background-size:0% 100% }
-  27%,90% { background-size:100% 100% }
-}
-@media(min-width:761px) and (max-width:1130px) {
-  .opening { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; padding:36px 30px }
-  .opening h1 { font-size:clamp(2rem,4vw,3rem) }
-  .opening .slogan { font-size:1.32rem }
-  .hero-buttons { gap:8px }
-  .hero-buttons a { padding-inline:13px; font-size:.9rem; gap:8px }
-}
-@media(min-width:761px) and (max-width:1050px) {
-  .opening { grid-template-columns: minmax(0,1.05fr) minmax(0,1fr) }
-  .hero-buttons a { width:100% }
-  .opening .credentials { margin-bottom:16px; gap:2px 8px; font-size:.85rem }
-  .opening .credentials span { width:100% }
-  .opening h1 { font-size:clamp(1.9rem,3.8vw,2.4rem) }
-}
-@media(max-width:760px) {
-  .opening { grid-template-columns:minmax(0,1fr); padding:28px 22px 18px; border-radius:16px; gap:12px }
-  .opening h1 { font-size:clamp(1.6rem,8vw,3rem) }
-  .opening .slogan { margin:14px 0; font-size:1.25rem }
-  .opening .credentials { margin-bottom:16px; font-size:.85rem; gap:0 9px }
-  .opening .credentials span { width:100% }
-  .hero-buttons { gap:10px }
-  .hero-buttons a { padding:12px 14px; font-size:.94rem; gap:8px }
-  .paper-reel { width:min(100%,410px); margin:auto }
-  .reel-ready .paper-imprint span { font-size:3.55cqw }
-  .reel-ready .paper-authors { font-size:max(11.5px,3.9cqw) }
-  .reel-ready .paper-finding { font-size:max(11.5px,3.95cqw) }
-}
-@media(max-width:500px) { .hero-buttons a { width:100% } }
 @media print { .paper-reel { display:none } }
 
 /* The buttons live outside the moving slide, so a second click stays on target. */
 #examples { position:relative; touch-action:pan-y pinch-zoom; overflow:clip }
 .case-pager { display:none }
 @media (min-width:761px) {
-  #examples { --case-inset:clamp(32px,3.4vw,58px) }
+  #examples { --case-inset:clamp(12px,3.8svh,46px) }
   #examples .case-heading { padding-top:var(--case-inset); min-height:calc(var(--case-inset) + 46px) }
   .case-pager {
     display:flex; position:absolute; top:var(--case-inset); inset-inline:0; z-index:2;
@@ -538,7 +372,7 @@ footer { padding-bottom:30px }
 #examples.is-dragging .lab, #examples.is-dragging .lab :where(h2,p,canvas) { cursor:grabbing; user-select:none }
 #examples .lab .case-link { cursor:pointer }
 .case-heading { display:flex; align-items:center; justify-content:space-between;
-  gap:20px; padding-top:clamp(32px,3.4vw,58px) }
+  gap:20px; padding-top:var(--case-inset) }
 .case-title { font:600 clamp(1.3rem,2.1vw,2.1rem)/1.23 var(--display);
   letter-spacing:-.036em; color:var(--text); text-wrap:balance }
 .case-title span { color:var(--case-accent); margin-right:.15em }
@@ -563,46 +397,86 @@ footer { padding-bottom:30px }
   .gesture-hint,.case-count { font-size:.83rem }
 }
 @media (max-width:600px) {
-  .case-heading { padding-top:26px }
   .case-title { font-size:1.22rem }
   .gesture-hint span { display:none }
   .case-goal strong,.case-impact strong { font-size:.85rem }
-  .mast nav a { min-height:40px }
   #examples:focus-visible .gesture-hint::after { font-size:.77rem }
 }
 
 /* The portfolio uses links for destinations and native buttons for actions. */
-.mast { min-height:84px; border-bottom:none; gap:30px }
-.mast .outline { border:none; font-weight:500; padding-inline:0 }
-.mast .outline:hover { color:var(--lime) }
 [hidden] { display:none!important }
 
 #work:focus { outline:none }
 #work:focus-visible { outline:2px solid currentColor; outline-offset:-2px }
 .lab .drawing canvas { touch-action:pan-y pinch-zoom }
-#examples .workbench { padding-block:clamp(20px,2.4vw,38px) clamp(26px,3vw,44px) }
-#examples .question h2 { font-size:clamp(2rem,3.55vw,3.9rem) }
-#examples .scene { width:min(100%,575px); margin-inline:auto }
+.lab .question :is(h1,h2) { font-size:clamp(1.86rem,min(3.55vw,6.35svh),3.9rem); line-height:1.15 }
 .case-link { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; color:var(--lime); min-height:44px }
 .case-link:hover { text-decoration:underline; text-underline-offset:5px }
 #bioethanol #vessels { background:#151b19; border-radius:16px; max-width:660px }
 #bioethanol .slider span { min-width:76px }
 #bioethanol .scene { max-width:660px }
 @media (max-width:860px) {
-  .lab .case-link { align-self:flex-start }
+  .lab .case-link { align-self:center }
+  .lab .question :is(h1,h2) { font-size:clamp(1.65rem,min(7.7vw,3.9svh),2.5rem) }
 }
 @media (max-width:600px) {
   #carbon-fiber .slider span { min-width:94px }
   #optical-glass .key { max-width:61% }
   .trial-display { font-size:.85rem }
 }
-.reading { max-width:830px }
-.article-heading { margin-top:30px }
-.article-heading h1 { font-size:clamp(2rem,4vw,3.5rem); line-height:1.1 }
-.columns { margin-top:34px; padding-top:34px; border-top:1px solid var(--line) }
-.prose { max-width:none }
-.columns .evidence-link { margin-top:22px; white-space:normal; display:inline-flex }
-.resources { margin-top:20px; border-block:1px solid var(--line) }
+@media (max-height:759px) {
+  .lab,#examples { --case-inset:12px }
+  .workbench { padding:8px 0; row-gap:5px }
+  .lab .choices { margin-top:6px }
+  .lab .question p { margin-top:7px; line-height:1.28 }
+  .grip-row { margin-bottom:0 }
+  .lab .evidence { padding-block:10px }
+  .lab .trial-display { margin-top:2px; font-size:.78rem }
+}
+@media (max-width:860px) and (max-height:759px) {
+  .lab .drawing-space { min-height:116px }
+  .lab .evidence { padding:0 }
+  .lab .question p { font-size:.89rem }
+  .lab .case-title { font-size:1.08rem }
+  .case-title span { margin-bottom:2px }
+  .lab figcaption { margin:2px 0; line-height:1.18 }
+  .lab .question :is(h1,h2) { font-size:clamp(1.35rem,3.95svh,1.75rem) }
+}
+@media (max-height:610px) {
+  .lab,#examples { --case-inset:7px }
+  .lab .slider,.lab input[type=range] { height:38px; min-height:38px }
+  .lab .choices { margin-top:3px }
+  .lab .workbench { padding:5px 0 }
+  .lab .drawing-space { min-height:94px }
+  .lab .question p { margin-top:3px }
+  .lab figcaption { font-size:.72rem }
+  .lab .workbench { row-gap:3px }
+}
+/* A short landscape window gets the task and diagram on the left, with
+   controls and results on the right. All controls remain in document order. */
+@media (min-width:540px) and (max-height:540px) {
+  .lab {
+    width:94%; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); column-gap:3vw;
+    grid-template-areas:"heading heading" "question controls" "scene controls" "scene evidence";
+    grid-template-rows:auto auto minmax(0,1fr) auto; padding-bottom:4px
+  }
+  .lab .case-heading { grid-area:heading; padding:5px 0 }
+  .lab .case-title { font-size:1rem }
+  .lab .case-title span { display:inline; font-size:inherit }
+  .lab .workbench { display:contents }
+  .lab .question :is(h1,h2) { font-size:clamp(1.1rem,5.4svh,1.65rem) }
+  .lab .question p { font-size:.8rem; gap:5px }
+  .lab .controls { align-self:center; margin:0; width:100% }
+  .lab .evidence { grid-area:evidence; padding:0; font-size:.85rem }
+  .lab .choices { gap:6px; font-size:.78rem; justify-content:space-evenly }
+  .lab .choices [data-role="reset"] svg,.control-name { display:none }
+  .lab .grip-row { flex-wrap:nowrap }
+  .lab .grip-row button { width:clamp(29px,5vw,41px); height:38px }
+  .lab .slider span { font-size:.84rem }
+  .lab figcaption,.lab .caption { font-size:.7rem; margin:0 }
+  .case-pager { top:0 }
+  .lab .case-position { flex-direction:row; align-items:center }
+}
 summary { cursor:pointer; padding-block:19px; font-weight:600; color:var(--text); line-height:1.4 }
 summary:hover { color:var(--lime) }
 .reading-list { padding:0; list-style:none }
@@ -622,111 +496,29 @@ footer h2+p { font-size:.95rem; margin-top:6px }
 .contact-list a { display:inline-flex; min-height:44px; align-items:center; text-decoration:none }
 .contact-list a:hover { text-decoration:underline }
 .contact-list .evidence-link { font-size:1rem }
-.resume section.cv-experience { display:block }
-.resume .cv-experience .job:first-child { border:none }
-.resume .cv-experience .job:last-child { padding-bottom:0 }
-.cv-running-head { color:var(--subtle); margin-block:28px 20px }
-.cv-record+.cv-record { margin-top:24px }
-.cv-record p { margin-top:6px }
-.cv-list a { font-weight:600 }
 @media(max-width:860px) {
-  .mast { gap:4px 12px }
-  #examples .workbench { padding-top:24px }
   .project-group summary span { display:block; margin:4px 0 0 24px }
 }
 @media(max-width:600px) {
-  .mast { min-height:68px }
-  .mast .actions { gap:18px }
-  #examples .workbench { padding-top:16px }
-  #examples .question h2 { font-size:clamp(1.8rem,7.7vw,2.5rem) }
-  #examples .scene { max-width:390px }
   .project-group summary span { font-size:.9rem }
   .cv-running-head { display:none }
   .article-heading { margin-top:24px }
   .contact-list { column-gap:18px }
 }
-@media(max-width:360px) {
-  .mast .actions { gap:8px }
-}
-/* The homepage shows the shared experience and qualifications in a paper panel. */
-@media screen {
-  .resume-heading { display:grid; grid-template-columns:auto 1fr auto; gap:clamp(20px,2.4vw,36px) }
-  .resume-portrait { width:clamp(120px,12vw,160px); height:auto; border-radius:12px }
-  .resume.embedded { max-width:1250px; padding-block:clamp(38px,5vw,82px) }
-  .resume.embedded .cv-title { font-size:clamp(2rem,4vw,3.8rem); margin:9px 0 0 }
-  .resume.embedded .resume-heading { padding-bottom:30px }
-  .resume.embedded .cv-experience { padding-top:0 }
-  .resume.embedded .cv-experience .job:last-child { padding-bottom:0 }
-  .resume-heading a.primary { background:#203629; color:#f8faee; box-shadow:none; text-decoration:none }
-  .resume-heading a.primary:hover { background:#365941 }
-  .resume-actions { display:flex; gap:12px; justify-self:start }
-  #print { min-width:44px; font-weight:550 }
-  .resume.embedded .job :is(h3,h4) { font:600 clamp(1.3rem,1.8vw,1.65rem)/1.2 var(--display); letter-spacing:-.035em }
-  .resume.embedded .cv-page:last-child section:last-child { padding-bottom:0 }
-  .resume.embedded :is(.cv-list,.skills) { font-size:1rem }
-  .resume.embedded .job .role { font-weight:550; line-height:1.35 }
-  .resume.embedded .job .date { margin-top:6px; font-size:.94rem }
-  .resume.embedded .job li, .resume.embedded .skills dd { line-height:1.5 }
-  .resume.embedded .job li+li { margin-top:18px }
-  .resume .job a { font-weight:600 }
-}
-@media screen and (max-width:860px) {
-  .resume-heading { grid-template-columns:auto 1fr; gap:14px clamp(14px,3vw,24px) }
-  .resume-portrait { grid-row:span 2; width:clamp(88px,28vw,144px) }
-  .resume-heading .primary { justify-self:start }
-}
-@media screen and (max-width:600px) {
-  .resume:not(.embedded) .resume-portrait { grid-row:1 }
-  .resume-actions { grid-column:2 }
-  .resume-heading .standfirst { text-wrap:balance }
-  .resume-heading .cv-title { margin-top:8px }
-  .resume-heading .label span { display:none }
-  .resume.embedded .resume-heading { padding-bottom:20px }
-  .resume.embedded .job .role { font-size:1rem }
-  .resume.embedded .cv-title { font-size:clamp(1.78rem,8vw,2.1rem); line-height:1.07 }
-  .resume-heading .primary { font-size:.92rem; padding:9px 14px }
-}
-@page {size:A4; margin:12mm 14mm}
-@media print {
-  :root,[data-theme=light] { --text:#19201b; --bg:white; --subtle:#303832; --lime:#21472a; --line:#bbb; color-scheme:light }
-  .mast,footer,.resume-actions,.skip,.back,.resume .arrow,.resume-portrait { display:none }
-  main:has(#work) > :not(#work), .resume .full-resume-link { display:none!important }
-  .work-section, [data-theme=light] .work-section { color:var(--ink); background:#fff; --lime:#21472a; --line:#bbb }
-  .resume { padding:0; width:100%; --resume-columns:115pt 1fr; text-wrap:pretty }
-  .cv-page+.cv-page { break-before:page }
-  .resume-heading .label { font-size:9pt }
-  .resume-heading .cv-title { margin:4pt 0 2pt; font-size:24pt }
-  .resume-heading .standfirst { font-size:12pt; margin-top:1pt }
-  .resume-links { margin:6pt 0 8pt; font-size:10pt }
-  .resume-links a { min-height:0 }
-  .resume section { padding:8pt 0; font-size:10pt; line-height:1.3 }
-  .resume section,.resume .skills div,.resume .job li,.resume .job > div {
-    grid-template-columns:var(--resume-columns); gap:10pt; align-items:baseline
-  }
-  .cv-page:first-child section:last-child { display:block }
-  .cv-page:first-child section:last-child :is(h2,h3) { margin-bottom:6pt }
-  .resume .cv-record .date { margin-bottom:3pt }
-  .resume .cv-list li+li { margin-top:3pt }
-  .resume .cv-list { padding:0 }
-  .resume section > :is(h2,h3) { font-size:12pt }
-  .resume :is(.job,.cv-record) :is(h3,h4) { font-size:11pt }
-  .resume .date, .resume .job .date { font-size:9pt; margin:2pt 0 4pt }
-  .resume a { text-decoration:none }
-  .resume .job { padding:5pt 0; display:block; break-inside:avoid }
-  .resume .job > div { display:grid; grid-template-columns:var(--resume-columns) auto }
-  .resume .job :is(h3,h4,.role,.date) { margin:0 }
-  .resume .job :is(h3,h4) { font-size:11.5pt }
-  .resume .job .role { font-size:9.5pt }
-  .resume .job li { font-size:9.7pt; line-height:1.32; margin-top:4pt }
-  .resume .job li+li { margin-top:3pt }
-  .category { align-self:auto; padding:0; background:none; font-size:9pt }
-  .resume .skills div { font-size:9.5pt; line-height:1.25 }
-  .resume .skills div+div { margin-top:3.5pt }
-  .cv-running-head { display:block; margin:0 0 10pt; font-size:10pt }
-  .cv-record+.cv-record { margin-top:8pt }
-  .cv-record p { margin-top:2pt }
-  .cv-list li,.cv-record li { break-inside:avoid }
-}
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+
+/* Category labels stay separate from their descriptions at every screen size.
+   A dedicated text column gives every wrapped line the same left edge. */
+@media screen {
+  .job li { display:grid; grid-template-columns:clamp(8.7rem,15vw,10.2rem) minmax(0,1fr); column-gap:clamp(14px,1.8vw,26px) }
+  .job .category { line-height:1.35; justify-self:start; align-self:start }
+  .job li > span:last-child { overflow-wrap:anywhere; text-wrap:pretty }
+}
+@media screen and (max-width:620px) {
+  .job li { grid-template-columns:minmax(0,1fr); row-gap:8px; position:relative }
+  .job li > span:last-child { margin-left:14px; border-left:2px solid var(--line); padding-left:13px; line-height:1.5 }
+  .job .category { padding:4px 9px; font-size:.83rem }
+  .job li + li,.resume .job li + li { margin-top:20px }
 }

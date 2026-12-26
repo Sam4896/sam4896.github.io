@@ -17,10 +17,13 @@
   <link rel="icon" href="../assets/mark.svg">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/document.css">
   <noscript><style>
-    #theme,#print,.lab .scene,.lab .controls,.case-position { display:none }
+    #theme,#print,.lab .scene,.lab .controls,.case-position,.topic-art { display:none }
+    .work-topic summary { min-height:0; aspect-ratio:auto; grid-template-columns:1fr; padding-right:52px }
     .lab .workbench { display:block }
   </style></noscript>
+  <script defer src="../assets/demo-layout.js"></script>
   <script defer src="../assets/search.js"></script>
   <script defer src="../assets/trials.js"></script>
   <script defer src="../assets/glass.js"></script>
@@ -52,7 +55,7 @@
   <main id="main">
     <section class="lab wrap" id="optical-glass"  >
     <div class="case-heading">
-      <p class="case-title"><span>Industry use case:</span> Precision glass moulding</p>
+      <p class="case-title"><span>Industrial AI:</span> Precision glass moulding</p>
 
     </div>
     <div class="workbench">
@@ -61,18 +64,22 @@
         <p class="case-goal"><strong>Goal</strong> Close the gap between the lens and the desired shape.</p>
       </div>
       <figure class="scene">
-        <div class="drawing"><canvas id="lens" width="1040" height="688" role="img" aria-label="A glass lens seen from the side. The dashed outline marks the target shape. The solid profile changes as you move the sliders."></canvas><div data-role="comparison" hidden>
+        <div class="drawing-space"><div class="drawing"><canvas id="lens" width="1040" height="688" role="img" aria-label="A glass lens seen from the side. The dashed outline marks the target shape. The solid profile changes as you move the sliders."></canvas><div data-role="comparison" hidden>
     <canvas data-role="before" width="1" height="1" aria-hidden="true"></canvas>
     <span class="split-label before-label">Before</span>
     <span class="split-label after-label">After</span>
     <span class="divider" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" data-role="split"
       aria-label="Drag to compare the original with the best result">
-  </div></div>
+  </div></div></div>
         <figcaption>
           <span class="key"><span data-role="result" id="result" aria-live="polite">Extend the heating time to narrow the gap</span></span>
           <span class="caption"><span class="dash-key"></span> Target · Illustration</span>
         </figcaption>
+        <div class="trial-display" hidden>
+          <p data-role="progress" aria-live="polite">Testing moulding settings…</p>
+          <progress value="0" max="1" aria-label="Search progress"></progress>
+        </div>
       </figure>
       <div class="controls">
         <label class="slider" for="heat"><span>Heat</span>
@@ -83,17 +90,16 @@
     <input type="range" id="press" min="0" max="100" value="35">
   </label>
         <div class="choices">
-          <button type="button" class="primary" data-role="search">Find a better fit</button>
+          <button type="button" class="primary" data-role="search">Try my method</button>
           <button type="button"  data-role="suggest" id="suggest">Show example</button>
         <button type="button" data-role="reset" id="reset"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 6"/></svg>Reset</button></div>
-        <div class="trial-display" hidden>
-          <p data-role="progress" aria-live="polite">Testing moulding settings…</p>
-          <progress value="0" max="1" aria-label="Search progress"></progress>
-        </div>
       </div>
     </div>
     <div class="evidence">
-      <p class="case-impact"><strong>Impact</strong> Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.</p>
+      <details class="impact-note" open>
+        <summary>Impact</summary>
+        <p class="case-impact"><strong>Impact</strong> <span>Developed uncertainty quantification methods for lens shape predictions. The Fraunhofer IPT team built on this work to optimise glass moulding.</span></p>
+      </details>
       <a class="case-link" href="https://doi.org/10.1117/12.2685230" data-action="view_paper" data-paper="optical-glass" aria-label="Read the Glass paper">Read the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
     </div>
   </section>
